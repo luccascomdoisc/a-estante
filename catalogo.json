@@ -1,0 +1,791 @@
+{
+  "_meta": {
+    "sobre": "Catálogo da Estante — FONTE DA VERDADE. Edite ESTE arquivo; o estante.html é gerado a partir dele.",
+    "como_atualizar": "Veja COMO_ATUALIZAR.md no Projeto.",
+    "legenda_campos": "books: t=título, a=autor, y=ano, th=tema, mx=eixo horizontal 0-100 (0 técnica/ciência -> 100 história/identidade), my=eixo vertical 0-100 (0 honra/transmite a tradição -> 100 reinventa/questiona), p=proposta, c=consulte quando, f=fagulha, d=conversa com (títulos exatos da estante). pins: name=país em PT, lat, lon, theme=tema, cuisine, books=títulos que cobrem o lugar, geo=nome do país em inglês p/ pintar o mapa. suggestions: g=t(território)|a(aprofundar), title, author, th=tema, tag, why, corr=conversa com.",
+    "temas": [
+      "ciencia",
+      "fermentacao",
+      "especiarias",
+      "italia",
+      "fogo",
+      "brasil",
+      "mundo"
+    ]
+  },
+  "books": [
+    {
+      "t": "Salt Fat Acid Heat",
+      "a": "Samin Nosrat",
+      "y": "2017",
+      "th": "ciencia",
+      "mx": 16,
+      "my": 55,
+      "p": "Tese de que todo prato bom equilibra quatro elementos — sal, gordura, ácido e calor — e que dominá-los liberta você das receitas. Metade manual de princípios, metade ensaio ilustrado.",
+      "c": "Quando algo ficou “sem graça” e você não sabe se falta sal, gordura, ácido ou calor.",
+      "f": "Salgue pela superfície, na hora: sal misturado no patinho cru dissolve a proteína e vira textura de salsicha.",
+      "d": [
+        "The Flavor Matrix",
+        "Good Things"
+      ]
+    },
+    {
+      "t": "The Flavor Matrix",
+      "a": "Briscione & Parkhurst",
+      "y": "2018",
+      "th": "ciencia",
+      "mx": 7,
+      "my": 72,
+      "p": "Harmonização guiada por química: mapeia os compostos aromáticos de dezenas de ingredientes e mostra, em diagramas radiais, quem combina com quem e por quê.",
+      "c": "Pra inventar uma harmonização nova a partir do que já está na geladeira hoje.",
+      "f": "Pareamento por composto aromático: ingredientes que dividem moléculas tendem a combinar.",
+      "d": [
+        "Salt Fat Acid Heat"
+      ]
+    },
+    {
+      "t": "The Noma Guide to Fermentation",
+      "a": "Redzepi & Zilber",
+      "y": "2018",
+      "th": "fermentacao",
+      "mx": 17,
+      "my": 92,
+      "p": "O manual definitivo da cozinha do Noma para fermentar — lacto, kombuchá, vinagre, koji, missô, shoyu e garum — com precisão de laboratório e fotos passo a passo.",
+      "c": "Pra fermentar do zero com método.",
+      "f": "Fermentação como alavanca de umami profundo sem nenhuma gordura.",
+      "d": [
+        "The Noma Guide to Building Flavour",
+        "Cooking with Japanese Pickles"
+      ]
+    },
+    {
+      "t": "The Noma Guide to Building Flavour",
+      "a": "Redzepi & Noma Test Kitchen",
+      "y": "2025",
+      "th": "fermentacao",
+      "mx": 21,
+      "my": 84,
+      "p": "A sequência que sai do fermentar e entra no construir: como montar profundidade e umami a partir da despensa, dos secos e dos caldos.",
+      "c": "Quando o prato pede fundo e profundidade — não mais gordura.",
+      "f": "Construir sabor pela despensa: secos, caldos e fermentados.",
+      "d": [
+        "The Noma Guide to Fermentation",
+        "The Flavor Matrix"
+      ]
+    },
+    {
+      "t": "Cooking with Japanese Pickles",
+      "a": "Takako Yokoyama",
+      "y": "2022",
+      "th": "fermentacao",
+      "mx": 30,
+      "my": 26,
+      "p": "Tsukemono caseiro explicado por uma especialista de Nagano: dos picles relâmpago de sal aos curtimentos longos em farelo de arroz.",
+      "c": "Pra uma acidez crocante e leve no prato.",
+      "f": "Salga relâmpago de pepino e rabanete: frescor e crocância com zero gordura.",
+      "d": [
+        "The Japanese Art of Pickling & Fermenting",
+        "The Noma Guide to Fermentation"
+      ]
+    },
+    {
+      "t": "The Japanese Art of Pickling & Fermenting",
+      "a": "Yoko Nakazawa",
+      "y": "2025",
+      "th": "fermentacao",
+      "mx": 34,
+      "my": 33,
+      "p": "Panorama amplo das conservas e fermentados japoneses, do nukazuke ao kasuzuke, tratando o tempo como ingrediente.",
+      "c": "Pra ir além do básico nas conservas japonesas.",
+      "f": "Nukazuke e salmoura: aqui o tempo é o tempero.",
+      "d": [
+        "Cooking with Japanese Pickles"
+      ]
+    },
+    {
+      "t": "Speciarium",
+      "a": "Caz Hildebrand",
+      "y": "2018",
+      "th": "especiarias",
+      "mx": 41,
+      "my": 29,
+      "p": "Enciclopédia visual de especiarias do mundo, organizada pra você entender origem, perfil e combinações de cada uma num relance.",
+      "c": "Quando bater dúvida sobre uma especiaria que você nunca usou.",
+      "f": "Atlas visual de especiarias do mundo — origem, uso e combinações.",
+      "d": [
+        "Misturando Sabores"
+      ]
+    },
+    {
+      "t": "Misturando Sabores",
+      "a": "Linguanotto, Freire & Lacerda",
+      "y": "—",
+      "th": "especiarias",
+      "mx": 53,
+      "my": 34,
+      "p": "Guia brasileiro de ervas, especiarias e suas misturas — como temperar dentro do nosso repertório, sem importar tudo de fora.",
+      "c": "Pra entender ervas e especiarias na chave brasileira.",
+      "f": "Combinações e usos de tempero no repertório do Brasil.",
+      "d": [
+        "Speciarium",
+        "Comida Comum"
+      ]
+    },
+    {
+      "t": "Fundamentos da Cozinha Italiana Clássica",
+      "a": "Marcella Hazan",
+      "y": "1992",
+      "th": "italia",
+      "mx": 43,
+      "my": 14,
+      "p": "O cânone da cozinha italiana regional em português: a autora que ensinou os EUA (e o Brasil) a fazer massa, molho e risoto do jeito certo, sem atalhos.",
+      "c": "Pra fazer o italiano de verdade — a base de quase tudo.",
+      "f": "Scaloppine / piccata: filé fino, selada rápida, jantar leve em 15 min.",
+      "d": [
+        "As Mentiras da Nonna",
+        "The Pasta Man"
+      ]
+    },
+    {
+      "t": "The Pasta Man",
+      "a": "Mateo Zielonka",
+      "y": "2021",
+      "th": "italia",
+      "mx": 24,
+      "my": 66,
+      "p": "Massa fresca levada ao extremo do design: formas, cores laminadas e padrões, do básico ao decorativo.",
+      "c": "No fim de semana, quando quiser brincar de massa fresca.",
+      "f": "Cor e forma laminadas na massa — design comestível.",
+      "d": [
+        "Fundamentos da Cozinha Italiana Clássica"
+      ]
+    },
+    {
+      "t": "As Mentiras da Nonna",
+      "a": "Alberto Grandi",
+      "y": "2018",
+      "th": "italia",
+      "mx": 86,
+      "my": 88,
+      "p": "Provocação histórica: o pesquisador Alberto Grandi argumenta que boa parte da “tradição” italiana — do parmesão ao panetone — é invenção recente e marketing.",
+      "c": "Quando quiser separar a tradição real do mito.",
+      "f": "Boa parte da “tradição italiana” é invenção do século XX.",
+      "d": [
+        "Fundamentos da Cozinha Italiana Clássica",
+        "Formação da Culinária Brasileira"
+      ]
+    },
+    {
+      "t": "Siete Fuegos: Mi Cocina Argentina",
+      "a": "Francis Mallmann",
+      "y": "2009",
+      "th": "fogo",
+      "mx": 49,
+      "my": 39,
+      "p": "A filosofia do fogo de Francis Mallmann: sete técnicas de cozinhar com lenha e brasa, das carnes às frutas e legumes, com estética e paciência.",
+      "c": "Pra cozinhar no fogo com intenção.",
+      "f": "As 7 técnicas: parrilla, chapa, infiernillo, horno de barro, rescoldo, asador, caldero.",
+      "d": [
+        "Libro Gordo"
+      ]
+    },
+    {
+      "t": "Libro Gordo",
+      "a": "Pedro Peña & Germán Sitz",
+      "y": "2024",
+      "th": "fogo",
+      "mx": 57,
+      "my": 80,
+      "p": "Livro-arte do Niño Gordo (Buenos Aires): parrilla argentina cruzada com sabores e fermentados asiáticos, ilustrado por vários artistas.",
+      "c": "Quando a brasa pedir um tempero asiático.",
+      "f": "Parrilla cruzada com fermentados e condimentos do Oriente.",
+      "d": [
+        "Siete Fuegos: Mi Cocina Argentina",
+        "The Noma Guide to Fermentation"
+      ]
+    },
+    {
+      "t": "Formação da Culinária Brasileira",
+      "a": "Carlos Alberto Dória",
+      "y": "2014",
+      "th": "brasil",
+      "mx": 90,
+      "my": 56,
+      "p": "Ensaio de sociologia da comida: como mestiçagem, escravidão e improviso formaram uma “cozinha inzoneira” — e por que não existe “a” cozinha brasileira, mas muitas.",
+      "c": "Pra entender por que a gente come o que come no Brasil.",
+      "f": "A “cozinha inzoneira”: improviso e mestiçagem como método.",
+      "d": [
+        "As Mentiras da Nonna",
+        "Comida Comum",
+        "Ingredientes para uma Confeitaria Brasileira"
+      ]
+    },
+    {
+      "t": "Comida Comum",
+      "a": "Neide Rigo",
+      "y": "2024",
+      "th": "brasil",
+      "mx": 77,
+      "my": 43,
+      "p": "Crônicas e receitas em torno das PANC: enxergar como alimento o que a cidade chama de “mato”, com olhar afetivo e botânico.",
+      "c": "Pra enxergar ingrediente onde você via “mato”.",
+      "f": "Plantas alimentícias não convencionais, do quintal ao prato.",
+      "d": [
+        "Formação da Culinária Brasileira",
+        "Misturando Sabores"
+      ]
+    },
+    {
+      "t": "Ingredientes para uma Confeitaria Brasileira",
+      "a": "Joyce Galvão",
+      "y": "2021",
+      "th": "brasil",
+      "mx": 66,
+      "my": 66,
+      "p": "Manifesto e repertório por uma confeitaria de ingredientes nativos — frutas, raízes e açúcares do Brasil como base, não como exceção.",
+      "c": "Pra uma sobremesa com identidade nativa, não importada.",
+      "f": "Ingredientes brasileiros como base — não como exceção.",
+      "d": [
+        "Formação da Culinária Brasileira",
+        "Pastry Temple"
+      ]
+    },
+    {
+      "t": "1080 Recetas de Cocina",
+      "a": "Simone Ortega",
+      "y": "1972",
+      "th": "mundo",
+      "mx": 49,
+      "my": 11,
+      "p": "A “bíblia” doméstica espanhola: cerca de 1080 receitas concisas, sem foto, que ensinam o jeito clássico de cada prato ibérico e europeu.",
+      "c": "Quando precisar do jeito clássico e direto de um prato ibérico.",
+      "f": "Estofado: troque branco por tinto + páprica defumada e empurre pro lado castelhano.",
+      "d": [
+        "Um Tesouro da Cozinha Clássica",
+        "Todas as Sextas"
+      ]
+    },
+    {
+      "t": "Um Tesouro da Cozinha Clássica",
+      "a": "John Butler",
+      "y": "1998",
+      "th": "mundo",
+      "mx": 37,
+      "my": 18,
+      "p": "Compêndio ilustrado de mais de 300 clássicos do dia a dia, organizados para a cozinha moderna — uma referência ampla de receitas-base.",
+      "c": "Como referência ampla de clássicos do dia a dia.",
+      "f": "300+ receitas-base organizadas pra cozinha moderna.",
+      "d": [
+        "1080 Recetas de Cocina"
+      ]
+    },
+    {
+      "t": "Islas: A Celebration of Tropical Cooking",
+      "a": "Von Diaz",
+      "y": "2024",
+      "th": "mundo",
+      "mx": 80,
+      "my": 31,
+      "p": "Celebração das cozinhas insulares tropicais de três oceanos (do Caribe a Madagascar e ao Pacífico), com 125 receitas e relatos de ilhéus.",
+      "c": "Pra técnicas tropicais e histórias de ilha.",
+      "f": "Marinar + grelhar: um cítrico antes da brasa muda tudo.",
+      "d": [
+        "In Bibi's Kitchen"
+      ]
+    },
+    {
+      "t": "In Bibi's Kitchen",
+      "a": "Hawa Hassan & Julia Turshen",
+      "y": "2020",
+      "th": "mundo",
+      "mx": 83,
+      "my": 9,
+      "p": "Receitas e histórias de avós (“bibis”) de oito países africanos do Oceano Índico — cookbook que é também travelogue e memória.",
+      "c": "Pra repensar um ensopado pela rota das especiarias.",
+      "f": "Receitas e histórias de avós de 8 países do Índico.",
+      "d": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "t": "Todas as Sextas",
+      "a": "Paola Carosella",
+      "y": "2016",
+      "th": "mundo",
+      "mx": 58,
+      "my": 46,
+      "p": "Memórias e receitas a partir do cardápio de sexta do Arturito: cozinha mediterrânea de ingredientes simples e bem escolhidos, com fortes receitas de base.",
+      "c": "Quando quiser adiantar molhos-mãe pra semana.",
+      "f": "Bases que salvam: caldos, picles, romesco, aïoli, confit.",
+      "d": [
+        "1080 Recetas de Cocina",
+        "Siete Fuegos: Mi Cocina Argentina"
+      ]
+    },
+    {
+      "t": "You and I Eat the Same",
+      "a": "Chris Ying (ed.) / MAD",
+      "y": "2018",
+      "th": "mundo",
+      "mx": 88,
+      "my": 72,
+      "p": "Coletânea de ensaios do MAD/Redzepi defendendo que as cozinhas do mundo se parecem mais do que diferem — a comida como ponte, não fronteira.",
+      "c": "Pra pensar o que as cozinhas têm em comum, não o que separa.",
+      "f": "Ensaios: a mesma comida sob nomes diferentes pelo mundo.",
+      "d": [
+        "In Bibi's Kitchen",
+        "Formação da Culinária Brasileira"
+      ]
+    },
+    {
+      "t": "Good Things",
+      "a": "Samin Nosrat",
+      "y": "2025",
+      "th": "mundo",
+      "mx": 55,
+      "my": 50,
+      "p": "O retorno de Samin Nosrat ao cotidiano: receitas e rituais para comer bem todo dia, com o mesmo afeto de Salt Fat Acid Heat.",
+      "c": "Pro dia a dia com ritual e prazer, sem complicar.",
+      "f": "Receitas e rituais do cotidiano.",
+      "d": [
+        "Salt Fat Acid Heat"
+      ]
+    },
+    {
+      "t": "Pastry Temple",
+      "a": "Christina Wood",
+      "y": "2025",
+      "th": "mundo",
+      "mx": 18,
+      "my": 38,
+      "p": "Confeitaria de massas laminadas e folhados levada a sério: manteiga, dobras, frio e paciência para croissants e companhia.",
+      "c": "Quando a massa for laminada e a paciência, longa.",
+      "f": "Folhados e laminados: manteiga, dobras e frio (aqui a gordura é o ponto — dia de festa).",
+      "d": [
+        "Ingredientes para uma Confeitaria Brasileira"
+      ]
+    },
+    {
+      "t": "How to Make the Best Coffee at Home",
+      "a": "James Hoffmann",
+      "y": "2022",
+      "th": "mundo",
+      "mx": 27,
+      "my": 51,
+      "p": "Do campeão mundial barista James Hoffmann: como fazer café nível barista em casa, da compra do grão à água, moagem e métodos.",
+      "c": "Quando a xícara estiver “quase lá”.",
+      "f": "Comece pela água — o ingrediente invisível do café.",
+      "d": []
+    }
+  ],
+  "pins": [
+    {
+      "name": "Dinamarca",
+      "lat": 55.7,
+      "lon": 12.6,
+      "theme": "fermentacao",
+      "cuisine": "Nórdica modernista, fermentação e ensaio",
+      "books": [
+        "The Noma Guide to Fermentation",
+        "The Noma Guide to Building Flavour",
+        "You and I Eat the Same"
+      ],
+      "geo": "Denmark"
+    },
+    {
+      "name": "Reino Unido",
+      "lat": 54,
+      "lon": -2.5,
+      "theme": "mundo",
+      "cuisine": "Referência: café specialty e atlas de especiarias",
+      "books": [
+        "How to Make the Best Coffee at Home",
+        "Speciarium"
+      ],
+      "geo": "United Kingdom"
+    },
+    {
+      "name": "Japão",
+      "lat": 36.2,
+      "lon": 138.3,
+      "theme": "fermentacao",
+      "cuisine": "Conservas e fermentados (tsukemono)",
+      "books": [
+        "Cooking with Japanese Pickles",
+        "The Japanese Art of Pickling & Fermenting"
+      ],
+      "geo": "Japan"
+    },
+    {
+      "name": "Itália",
+      "lat": 42.5,
+      "lon": 12.5,
+      "theme": "italia",
+      "cuisine": "Cozinha regional, massas e sua (des)mitologia",
+      "books": [
+        "Fundamentos da Cozinha Italiana Clássica",
+        "The Pasta Man",
+        "As Mentiras da Nonna",
+        "Salt Fat Acid Heat"
+      ],
+      "geo": "Italy"
+    },
+    {
+      "name": "Irã",
+      "lat": 32,
+      "lon": 53,
+      "theme": "ciencia",
+      "cuisine": "Raiz persa da autora de Salt Fat Acid Heat",
+      "books": [
+        "Salt Fat Acid Heat"
+      ],
+      "geo": "Iran"
+    },
+    {
+      "name": "Argentina",
+      "lat": -34.6,
+      "lon": -58.4,
+      "theme": "fogo",
+      "cuisine": "Fogo, parrilla e fusão; base mediterrânea",
+      "books": [
+        "Siete Fuegos: Mi Cocina Argentina",
+        "Libro Gordo",
+        "Todas as Sextas"
+      ],
+      "geo": "Argentina"
+    },
+    {
+      "name": "Brasil",
+      "lat": -10,
+      "lon": -52,
+      "theme": "brasil",
+      "cuisine": "História, PANC, confeitaria e temperos",
+      "books": [
+        "Formação da Culinária Brasileira",
+        "Comida Comum",
+        "Ingredientes para uma Confeitaria Brasileira",
+        "Misturando Sabores"
+      ],
+      "geo": "Brazil"
+    },
+    {
+      "name": "Espanha",
+      "lat": 40.4,
+      "lon": -3.7,
+      "theme": "mundo",
+      "cuisine": "Receituário-referência ibérico",
+      "books": [
+        "1080 Recetas de Cocina"
+      ],
+      "geo": "Spain"
+    },
+    {
+      "name": "Estados Unidos",
+      "lat": 39.8,
+      "lon": -98.6,
+      "theme": "ciencia",
+      "cuisine": "Ciência do sabor, cotidiano e confeitaria",
+      "books": [
+        "The Flavor Matrix",
+        "Good Things",
+        "Pastry Temple"
+      ],
+      "geo": "United States of America"
+    },
+    {
+      "name": "França",
+      "lat": 46.6,
+      "lon": 2.4,
+      "theme": "mundo",
+      "cuisine": "Base clássica codificada (molhos-mãe, brigada)",
+      "books": [
+        "Um Tesouro da Cozinha Clássica"
+      ],
+      "geo": "France"
+    },
+    {
+      "name": "Porto Rico",
+      "lat": 18.2,
+      "lon": -66.4,
+      "theme": "mundo",
+      "cuisine": "Caribe tropical (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "name": "Curaçao",
+      "lat": 12.2,
+      "lon": -69,
+      "theme": "mundo",
+      "cuisine": "Caribe tropical (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "name": "África do Sul",
+      "lat": -30.6,
+      "lon": 22.9,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "South Africa"
+    },
+    {
+      "name": "Moçambique",
+      "lat": -18.7,
+      "lon": 35.5,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Mozambique"
+    },
+    {
+      "name": "Madagascar",
+      "lat": -18.8,
+      "lon": 46.9,
+      "theme": "mundo",
+      "cuisine": "Índico (Bibi's + Islas)",
+      "books": [
+        "In Bibi's Kitchen",
+        "Islas: A Celebration of Tropical Cooking"
+      ],
+      "geo": "Madagascar"
+    },
+    {
+      "name": "Comores",
+      "lat": -11.6,
+      "lon": 43.3,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ]
+    },
+    {
+      "name": "Tanzânia",
+      "lat": -6.4,
+      "lon": 34.9,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Tanzania"
+    },
+    {
+      "name": "Quênia",
+      "lat": 0.5,
+      "lon": 37.9,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Kenya"
+    },
+    {
+      "name": "Somália",
+      "lat": 5.2,
+      "lon": 46.2,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Somalia"
+    },
+    {
+      "name": "Eritreia",
+      "lat": 15.2,
+      "lon": 39.8,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Eritrea"
+    },
+    {
+      "name": "Seychelles",
+      "lat": -4.7,
+      "lon": 55.5,
+      "theme": "mundo",
+      "cuisine": "Índico (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "name": "Guam",
+      "lat": 13.4,
+      "lon": 144.8,
+      "theme": "mundo",
+      "cuisine": "Pacífico (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "name": "Vanuatu",
+      "lat": -15.4,
+      "lon": 166.9,
+      "theme": "mundo",
+      "cuisine": "Pacífico (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "g": "t",
+      "title": "India: The Cookbook",
+      "author": "Pushpesh Pant · Phaidon",
+      "th": "especiarias",
+      "tag": "Território · Índia",
+      "why": "O tijolão definitivo da cozinha indiana caseira: cerca de 1.000 receitas regionais. Preenche a Índia que sua estante só tocava de raspão, pelas especiarias.",
+      "corr": [
+        "Speciarium",
+        "1080 Recetas de Cocina"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Mastering the Art of French Cooking, Vol. 1",
+      "author": "Julia Child, S. Beck & L. Bertholle · 1961",
+      "th": "italia",
+      "tag": "Território · França",
+      "why": "A bíblia dos fundamentos franceses — a Hazan da França. A voz autoritária dos clássicos de outra grande tradição, que sua prateleira de clássicos pedia.",
+      "corr": [
+        "Fundamentos da Cozinha Italiana Clássica",
+        "Um Tesouro da Cozinha Clássica"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Gran Cocina Latina",
+      "author": "Maricel Presilla · 2012",
+      "th": "fogo",
+      "tag": "Território · América Latina",
+      "why": "A varredura pan-latino-americana (do México aos Andes ao Caribe), vencedora do James Beard. Você tem Argentina e Brasil; falta o resto do continente.",
+      "corr": [
+        "Siete Fuegos: Mi Cocina Argentina",
+        "Formação da Culinária Brasileira"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Jerusalem",
+      "author": "Ottolenghi & Tamimi · 2012",
+      "th": "especiarias",
+      "tag": "Território · Oriente Médio",
+      "why": "Levante na estante, muito vegetal (encaixa no seu lado leve), com a dupla israelense-palestina ecoando o “comemos o mesmo” do Chris Ying.",
+      "corr": [
+        "You and I Eat the Same",
+        "Speciarium"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "A Culinária Caipira da Paulistânia",
+      "author": "Dória & Bastos · 2018",
+      "th": "brasil",
+      "tag": "Território · Brasil caipira",
+      "why": "O Dória teórico virando prática regional: cerca de 270 receitas da cozinha caipira (raiz guarani + portuguesa). Pino no interior paulista — a “Paulistânia” se espalha por MG, GO, PR…",
+      "corr": [
+        "Formação da Culinária Brasileira",
+        "Comida Comum"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Bad B*tch in the Kitch",
+      "author": "Cassie Yeung · 2025",
+      "th": "mundo",
+      "tag": "Território · Ásia",
+      "why": "Asiático de delivery em casa (chinês, tailandês, vietnamita, singapuriano), divertido e sem cerimônia — o contrapeso alegre dos seus livros mais cerebrais.",
+      "corr": [
+        "Cooking with Japanese Pickles",
+        "The Japanese Art of Pickling & Fermenting"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Invitation to a Banquet",
+      "author": "Fuchsia Dunlop · 2023",
+      "th": "fermentacao",
+      "tag": "Território · China (história)",
+      "why": "Aviso de classificação: não é livro de receitas, é a história e a cultura da comida chinesa. O equivalente chinês do Dória — território China, mas alma no seu eixo de identidade.",
+      "corr": [
+        "Formação da Culinária Brasileira",
+        "As Mentiras da Nonna"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Thai Food",
+      "author": "David Thompson",
+      "th": "fogo",
+      "tag": "Território · Tailândia",
+      "why": "A bíblia da cozinha tailandesa: história, corte real e regional em quase 690 páginas. Exigente, mas é a referência definitiva — e, surpresa, a mais barata entre os tailandeses sérios.",
+      "corr": [
+        "Fundamentos da Cozinha Italiana Clássica",
+        "Speciarium"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Noodles, Rice, and Everything Spice",
+      "author": "Christina De Witte & Mallika Kauppinen · 2024",
+      "th": "fogo",
+      "tag": "Território · Tailândia (HQ)",
+      "why": "A Tailândia em quadrinhos: 50 receitas regionais ilustradas, com ferramentas, tempos e níveis de pimenta desenhados painel a painel. O par sorridente do Thompson — onde ele é a bíblia exigente, este é a porta de entrada divertida.",
+      "corr": [
+        "The Pasta Man",
+        "Cooking with Japanese Pickles"
+      ]
+    },
+    {
+      "g": "a",
+      "title": "Como Cozinhar um Lobo",
+      "author": "M.F.K. Fisher · 1942",
+      "th": "mundo",
+      "tag": "Lacuna · literatura e economia",
+      "why": "Não é cookbook clássico: é literatura de comida sobre cozinhar bem na escassez, com humor e economia. A madrinha de quem a Samin idolatra.",
+      "corr": [
+        "Good Things",
+        "Comida Comum"
+      ]
+    },
+    {
+      "g": "a",
+      "title": "The Four Horsemen",
+      "author": "Nick Curtola · 2024",
+      "th": "fermentacao",
+      "tag": "Lacuna · mesa e vinho natural",
+      "why": "A mesa, o vinho natural e a cozinha sazonal de simplicidade enganosa do restaurante de Brooklyn. O vinho natural faz par com o café do Hoffmann.",
+      "corr": [
+        "Todas as Sextas",
+        "Good Things"
+      ]
+    },
+    {
+      "g": "a",
+      "title": "A Arte da Fermentação",
+      "author": "Sandor Katz · ed. PT",
+      "th": "fermentacao",
+      "tag": "Lacuna · fermentação folk",
+      "why": "O contraponto antropológico aos seus dois guias do Noma: fermentação tradicional do mundo inteiro, saber popular em vez de precisão modernista. E está disponível em português.",
+      "corr": [
+        "The Noma Guide to Fermentation",
+        "The Japanese Art of Pickling & Fermenting"
+      ]
+    }
+  ]
+}

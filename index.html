@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>A Estante — coleção em conversa consigo mesma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E8EAE3; --paper-2:#E1E3DA; --ink:#1F211C; --ink-soft:#5B5E53; --rule:#CBCDC2;
+    --blue:#1F5FA8; --violet:#7A4DA0; --gold:#C98A00; --pine:#157A6E;
+    --ember:#D9472A; --green:#2E8B4F; --pink:#DD6293; --maxw:880px;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--paper);margin:0;padding:0}
+  body{color:var(--ink);font-family:"Spectral",Georgia,serif;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .page{position:relative;z-index:0;background:var(--paper);min-height:100vh;overflow:hidden}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:34px 22px 60px}
+
+  .eyebrow{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 14px}
+  .wordmark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(40px,9vw,78px);line-height:.92;letter-spacing:-.02em;margin:0;color:var(--ink);text-shadow:0.04em 0.045em 0 var(--pink),-0.028em -0.02em 0 var(--blue)}
+  .thesis{font-family:"Spectral",serif;font-style:italic;font-size:clamp(16px,2.6vw,21px);color:var(--ink-soft);max-width:34ch;margin:18px 0 0;line-height:1.45}
+  .thesis b{font-style:normal;font-weight:500;color:var(--ink)}
+
+  nav{display:flex;gap:8px;margin:30px 0 26px;flex-wrap:wrap}
+  .tab{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:14px;letter-spacing:.01em;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,transform .12s}
+  .tab:hover{transform:translateY(-1px)}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .panel{display:none;animation:rise .35s ease both}
+  .panel.active{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .cover{width:96px;flex:0 0 96px;aspect-ratio:2/3;background:var(--cv,#777);border:1.5px solid var(--ink);border-radius:3px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding:10px 9px;box-shadow:3px 3px 0 rgba(31,33,28,.12)}
+  .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:rgba(0,0,0,.22)}
+  .cover::after{content:"";position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E")}
+  .cv-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:11.5px;line-height:1.12;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);z-index:1;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .cv-author{font-family:"Space Mono",monospace;font-size:8px;line-height:1.2;color:rgba(255,255,255,.92);margin-top:auto;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .cover.ghost{background:var(--paper);box-shadow:none;border-style:dashed}
+  .cover.ghost::before{background:rgba(31,33,28,.14)}
+  .cover.ghost::after{opacity:.05}
+  .cover.ghost .cv-title{color:var(--ink);text-shadow:none}
+  .cover.ghost .cv-author{color:var(--ink-soft);text-shadow:none}
+  .cv-tag{position:absolute;top:6px;right:6px;z-index:2;font-family:"Space Mono",monospace;font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:2px 4px;border-radius:2px}
+
+  .axis-top,.axis-bottom{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
+  .axis-top{margin-bottom:8px}.axis-bottom{margin-top:8px}
+  .axis-x{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.04em;color:var(--ink-soft);display:flex;justify-content:space-between;margin-top:3px;max-width:560px;margin-left:auto;margin-right:auto}
+  .map{position:relative;width:100%;aspect-ratio:1/1;max-width:560px;margin:0 auto;background:var(--paper-2);border:1.5px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 rgba(31,33,28,.08)}
+  .cross-v{position:absolute;left:50%;top:6%;bottom:6%;width:1px;background:var(--rule);opacity:.7}
+  .cross-h{position:absolute;top:50%;left:6%;right:6%;height:1px;background:var(--rule);opacity:.7}
+  .node{position:absolute;width:30px;height:30px;border:0;background:transparent;padding:0;cursor:pointer;transform:translate(-50%,-50%);display:grid;place-items:center}
+  .node .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);transition:transform .16s ease,box-shadow .16s ease;animation:pop .4s ease both}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  .node:hover .dot{transform:scale(1.45)}
+  .node[aria-pressed="true"] .dot{transform:scale(1.6);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+  .node:focus-visible{outline:none}
+  .node:focus-visible .dot{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--gold)}
+  .tip{position:absolute;bottom:118%;left:50%;transform:translateX(-50%);font-family:"Spectral",serif;font-style:italic;font-size:12.5px;white-space:nowrap;background:var(--ink);color:var(--paper);padding:3px 8px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .14s;z-index:5}
+  .node:hover .tip{opacity:1}
+  .map-note{max-width:560px;margin:16px auto 0;font-size:13.5px;color:var(--ink-soft);line-height:1.5;font-style:italic;border-left:2px solid var(--rule);padding-left:13px}
+  .map-note b{font-style:normal;font-weight:600;color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:18px auto 0;max-width:560px;justify-content:center}
+  .leg{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono",monospace;font-size:11px;color:var(--ink-soft);letter-spacing:.02em}
+  .leg .sw{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink)}
+
+  .detail{max-width:560px;margin:24px auto 0;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);padding:20px;min-height:120px;box-shadow:6px 6px 0 rgba(31,33,28,.08)}
+  .detail .empty{font-family:"Spectral",serif;font-style:italic;color:var(--ink-soft);margin:0}
+  .d-head{display:flex;gap:16px;align-items:flex-start}
+  .d-headtext{flex:1;min-width:0}
+  .d-theme{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:7px}
+  .d-theme .sw{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+  .d-title{font-family:"Spectral",serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.2;margin:9px 0 2px}
+  .d-meta{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--ink-soft);margin:0}
+  .d-prop{font-size:15px;margin:16px 0 4px;line-height:1.5}
+  .d-row{margin:12px 0 0}
+  .d-k{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:1px}
+  .d-row p{margin:0;font-size:15px}
+  .d-dialog{font-size:14px;margin:16px 0 0;padding-top:13px;border-top:1px dashed var(--rule)}
+  .d-dialog .d-k{margin-bottom:6px}
+  .d-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .d-tag{font-family:"Spectral",serif;font-style:italic;font-size:13.5px;border:1px solid var(--rule);padding:3px 9px;border-radius:999px;color:var(--ink)}
+  .d-tag.sug{border-style:dashed;color:var(--ink-soft)}
+
+  .roleta{max-width:600px;margin:0 auto;text-align:center}
+  .shuffle{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em;border:1.5px solid var(--ink);background:var(--ember);color:#fff7f2;padding:14px 26px;border-radius:999px;cursor:pointer;transition:transform .12s,box-shadow .12s;box-shadow:4px 4px 0 rgba(31,33,28,.18)}
+  .shuffle:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 rgba(31,33,28,.18)}
+  .shuffle:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(31,33,28,.18)}
+  .shuffle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .prov{margin:28px auto 0;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);padding:26px 24px 24px;text-align:left;box-shadow:6px 6px 0 rgba(31,33,28,.08);animation:rise .3s ease both}
+  .prov .p-theme{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:7px;color:var(--ink-soft)}
+  .prov .p-theme .sw{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+  .prov .p-text{font-family:"Spectral",serif;font-size:19px;line-height:1.5;margin:12px 0 14px}
+  .prov .p-book{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:13px;color:var(--ink)}
+  .prov .p-book span{color:var(--ink-soft);font-weight:500}
+  .r-hint{font-family:"Spectral",serif;font-style:italic;color:var(--ink-soft);font-size:14px;margin:18px 0 0}
+
+  .g-intro{font-family:"Spectral",serif;font-size:16px;color:var(--ink-soft);max-width:52ch;margin:0 auto 20px;text-align:center;font-style:italic}
+  .globe-wrap{max-width:380px;margin:0 auto}
+  #globe-canvas{display:block;margin:0 auto;touch-action:none;cursor:grab}
+  #globe-canvas:active{cursor:grabbing}
+  .g-hint{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);text-align:center;margin:12px 0 0}
+  .g-detail{max-width:480px;margin:22px auto 0;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);padding:18px 20px;min-height:90px;box-shadow:6px 6px 0 rgba(31,33,28,.08)}
+  .g-detail .empty{font-family:"Spectral",serif;font-style:italic;color:var(--ink-soft);margin:0}
+  .g-cuisine{font-family:"Spectral",serif;font-size:15.5px;margin:9px 0 12px}
+  .g-books{display:flex;flex-direction:column;gap:6px}
+  .g-book{font-family:"Spectral",serif;font-style:italic;font-size:14.5px;display:flex;align-items:center;gap:8px}
+  .g-book .sw{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);flex:0 0 auto}
+  .g-legend{display:flex;flex-wrap:wrap;gap:9px 14px;justify-content:center;margin:18px auto 0;max-width:480px}
+
+  .sug-intro{font-family:"Spectral",serif;font-size:16px;color:var(--ink-soft);max-width:48ch;margin:0 0 24px;font-style:italic}
+  .sug-gt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.01em;margin:28px 0 4px;display:flex;align-items:baseline;gap:10px}
+  .sug-gt:first-of-type{margin-top:0}
+  .sug-gt .n{font-family:"Space Mono",monospace;font-size:11px;font-weight:400;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase}
+  .sug-gsub{font-family:"Spectral",serif;font-style:italic;font-size:14px;color:var(--ink-soft);margin:0 0 16px}
+  .sug-card{display:flex;gap:16px;align-items:flex-start;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);padding:18px;margin:0 0 14px;box-shadow:5px 5px 0 rgba(31,33,28,.07)}
+  .sug-text{flex:1;min-width:0}
+  .sug-tag{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);display:inline-block;border:1px solid var(--rule);padding:2px 8px;border-radius:999px}
+  .sug-title{font-family:"Spectral",serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.2;margin:10px 0 1px}
+  .sug-author{font-family:"Space Mono",monospace;font-size:11px;color:var(--ink-soft);margin:0 0 9px}
+  .sug-why{font-size:14.5px;margin:0 0 10px;line-height:1.5}
+  .sug-corr{font-size:13px;color:var(--ink-soft)}
+  .sug-corr b{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:3px}
+  .sug-corr em{color:var(--ink);font-style:italic}
+
+  .ask{max-width:620px;margin:0 auto}
+  .ask-lead{font-family:"Spectral",serif;font-size:16px;color:var(--ink-soft);margin:0 0 16px;font-style:italic}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .chip{font-family:"Space Mono",monospace;font-size:12px;border:1.3px solid var(--rule);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;transition:border-color .14s,transform .12s}
+  .chip:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  textarea{width:100%;min-height:88px;resize:vertical;font-family:"Spectral",serif;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:13px 14px;line-height:1.5}
+  textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+  .consult{margin-top:12px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:999px;cursor:pointer;transition:transform .12s,opacity .15s}
+  .consult:hover{transform:translateY(-1px)}
+  .consult:disabled{opacity:.5;cursor:default;transform:none}
+  .consult:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .answer{margin-top:24px;border-left:3px solid var(--pine);padding:4px 0 4px 18px;font-size:16px;white-space:pre-wrap}
+  .answer:empty{display:none}
+  .answer.loading{font-style:italic;color:var(--ink-soft);border-color:var(--gold)}
+  .answer.error{border-color:var(--ember);color:var(--ink)}
+  .ask-note{font-family:"Space Mono",monospace;font-size:11px;color:var(--ink-soft);margin-top:22px;line-height:1.6}
+
+  .colophon{margin-top:54px;padding-top:18px;border-top:1px solid var(--rule);font-family:"Space Mono",monospace;font-size:11px;color:var(--ink-soft);line-height:1.7;max-width:var(--maxw)}
+
+  @media (max-width:640px){
+    .wrap{padding:26px 16px 48px}
+    .node{width:34px;height:34px}.node .dot{width:13px;height:13px}
+    .tip{display:none}
+    .cover{width:78px;flex-basis:78px}
+    .detail,.prov,.map,.g-detail,.sug-card{box-shadow:4px 4px 0 rgba(31,33,28,.08)}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ===== O Debate ===== */
+  .debate-intro{max-width:620px;margin:0 auto 14px;font-size:14px;color:var(--ink-soft);line-height:1.5}
+  .debate-intro b{color:var(--ink);font-weight:600}
+  .debate-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 14px;max-width:620px}
+  .dctl{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.04em;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+  .dctl.on{background:var(--ink);color:var(--paper)}
+  .dctl.ghost{border-style:dashed;color:var(--ink-soft)}
+  .dctl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .debate-stage{position:relative;width:100%;height:clamp(520px,80vh,720px);background:var(--paper-2);border:1.5px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 rgba(31,33,28,.08);overflow:hidden;touch-action:none}
+  .debate-edges{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .edge{transition:opacity .18s,stroke-width .12s;opacity:.72}
+  .edge.hot{opacity:1}
+  .edge.sel{opacity:1}
+  .edge.dim{opacity:.10}
+
+  .gnode{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:11px;line-height:1.05;
+    max-width:132px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background:var(--cv,#777);color:#fff;border:1.5px solid var(--ink);border-radius:999px;
+    padding:6px 11px;cursor:grab;box-shadow:2px 2px 0 rgba(31,33,28,.18);
+    transition:box-shadow .14s,opacity .18s;text-shadow:0 1px 1px rgba(0,0,0,.25);-webkit-user-select:none;user-select:none}
+  .gnode.ghost{background:var(--paper);color:var(--ink);border-style:dashed;text-shadow:none;box-shadow:none}
+  .gnode:hover{z-index:4;box-shadow:3px 3px 0 rgba(31,33,28,.22)}
+  .gnode.grab{cursor:grabbing;z-index:5;white-space:normal;max-width:160px}
+  .gnode.sel{z-index:6;white-space:normal;max-width:170px;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink),3px 5px 0 rgba(31,33,28,.18)}
+  .gnode.dim{opacity:.22}
+  .gnode:focus-visible{outline:none;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--gold)}
+
+  .debate-hint{max-width:620px;margin:12px auto 0;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.02em;color:var(--ink-soft);text-align:center}
+
+  .leg-line{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block;vertical-align:middle}
+  .leg-line.t{border-top-color:var(--ember);border-top-style:dashed}
+  .leg-line.c{border-top-color:var(--pine)}
+  .leg-chip{width:13px;height:11px;border:1.5px solid var(--ink);background:var(--ink-soft);border-radius:3px;display:inline-block}
+  .leg-chip.ghost{background:var(--paper);border-style:dashed}
+  .leg-note{font-style:italic}
+
+  .rel-head{margin-bottom:8px}
+  .rel-badge{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:3px 9px;border-radius:999px;border:1.5px solid var(--ink)}
+  .rel-badge.t{background:var(--ember)}
+  .rel-badge.c{background:var(--pine)}
+  .rel-pair{font-family:"Bricolage Grotesque",sans-serif;font-size:16px;line-height:1.25;margin:0 0 8px;color:var(--ink)}
+  .rel-arg{font-family:"Spectral",serif;font-size:15px;line-height:1.5;margin:0 0 10px;color:var(--ink)}
+  .rel-flag{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.02em;color:var(--ink-soft);border-left:2px solid var(--rule);padding-left:10px;margin:0}
+  .rel-list{margin-top:6px}
+  .rel-list .d-k{display:block;margin-bottom:7px}
+  .rel-chip{font-family:"Space Mono",monospace;font-size:10.5px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:4px 9px;border-radius:999px;cursor:pointer;margin:0 6px 6px 0;transition:background .14s,color .14s}
+  .rel-chip.t:hover{background:var(--ember);color:#fff;border-color:var(--ember)}
+  .rel-chip.c:hover{background:var(--pine);color:#fff;border-color:var(--pine)}
+  @media (max-width:640px){ .debate-stage{height:clamp(460px,82vh,620px)} .gnode{font-size:10px;max-width:118px} }
+</style>
+</head>
+<body style="background:#E8EAE3 !important;">
+<div class="page">
+  <div class="grain"></div>
+  <div class="wrap">
+
+    <header>
+      <p class="eyebrow">Estante pessoal · 25 títulos</p>
+      <h1 class="wordmark">A&nbsp;Estante</h1>
+      <p class="thesis">Sua coleção é <b>uma conversa consigo mesma</b> — a ciência do sabor de um lado, a identidade e a desconstrução do outro. Aqui dá pra mapear, girar o mundo, descobrir lacunas e consultar.</p>
+    </header>
+
+    <nav role="tablist" aria-label="Modos">
+      <button class="tab" role="tab" aria-selected="true" data-panel="mapa">O mapa</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="globo">O globo</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="proximos">Próximos livros</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="roleta">A roleta</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="debate">O debate</button>
+    </nav>
+
+    <!-- ===== MAPA ===== -->
+    <section class="panel active" id="mapa" role="tabpanel">
+      <p class="axis-top">Honra e transmite a tradição</p>
+      <div class="map" id="map" aria-label="Mapa dos 25 livros em dois eixos. Toque num ponto para ver o livro.">
+        <div class="cross-v"></div><div class="cross-h"></div>
+      </div>
+      <p class="axis-bottom">Reinventa ou questiona</p>
+      <div class="axis-x"><span>← técnica · sistema · ciência</span><span>cultura · história · identidade →</span></div>
+      <p class="map-note"><b>Como ler:</b> o eixo horizontal vai da técnica e da ciência do sabor (esquerda) à história, cultura e identidade (direita) — quem equilibra os dois fica no meio. O vertical não pergunta se o livro <i>fala</i> de tradição, e sim se ele <b>quer que a tradição continue igual</b> (sobe) ou se quer <b>mexer no que a gente entende por ela</b> (desce). Por isso o In Bibi's Kitchen, herança oral pura, fica lá no alto; e os guias do Noma, que rompem com a forma, descem.</p>
+      <div class="legend" id="legend"></div>
+      <div class="detail" id="detail" aria-live="polite">
+        <p class="empty">Toque num ponto pra abrir o livro — o que ele propõe, quando consultar, a fagulha dele, e com quem ele conversa (na estante e entre os sugeridos).</p>
+      </div>
+    </section>
+
+    <!-- ===== GLOBO ===== -->
+    <section class="panel" id="globo" role="tabpanel">
+      <p class="g-intro">Agora com os continentes de verdade. Cada país com alfinete acende a cozinha que seus livros cobrem; os países destacados são onde a estante pisou. Os livros sem cozinha fixa foram ancorados onde mora a sensibilidade deles — a raiz persa da Samin no Irã, a escola do Noma na Dinamarca. A fundo, a estante vive no Brasil, na Itália, na Argentina, no Japão e na Dinamarca; o alcance vem dos livros de narrativa, que pingam ilhas do Índico ao Pacífico.</p>
+      <div class="globe-wrap">
+        <canvas id="globe-canvas" role="img" aria-label="Globo terrestre com os continentes e alfinetes nos países que seus livros cobrem. Arraste para girar."></canvas>
+      </div>
+      <p class="g-hint">Arraste pra girar · toque num país com alfinete</p>
+      <div class="g-legend" id="g-legend"></div>
+      <div class="g-detail" id="g-detail" aria-live="polite">
+        <p class="empty">Toque num alfinete pra ver qual cozinha vive ali e quais dos seus livros cobrem aquele lugar.</p>
+      </div>
+    </section>
+
+    <!-- ===== PRÓXIMOS LIVROS ===== -->
+    <section class="panel" id="proximos" role="tabpanel">
+      <p class="sug-intro">Os próximos da fila — uns para pisar em terreno novo (literal), outros para fechar buracos de técnica e tema (figurado). Capa tracejada = ainda não está na prateleira.</p>
+      <div id="sug-territorio"></div>
+      <div id="sug-aprofundar"></div>
+    </section>
+
+    <!-- ===== ROLETA ===== -->
+    <section class="panel" id="roleta" role="tabpanel">
+      <div class="roleta">
+        <button class="shuffle" id="shuffle">Sortear uma provocação</button>
+        <div id="prov-host"></div>
+        <p class="r-hint">Empurrões curtos pra tirar a estante da prateleira — já no seu jeito leve e com os ingredientes daqui.</p>
+      </div>
+    </section>
+
+    <!-- ===== O DEBATE ===== -->
+    <section class="panel" id="debate" role="tabpanel">
+      <p class="debate-intro">A estante <b>discutindo consigo mesma</b>. Cada livro é um nó; cada linha, uma relação que desenhei a partir do que eles defendem. <b style="color:var(--ember)">Vermelho tracejado</b> = tensão (discordam); <b style="color:var(--pine)">verde</b> = complementaridade (se completam). Capa tracejada = livro da wishlist.</p>
+      <div class="debate-controls" id="debate-controls"></div>
+      <div class="debate-stage" id="debate-stage">
+        <svg class="debate-edges" id="debate-edges" aria-hidden="true"></svg>
+      </div>
+      <p class="debate-hint">Arraste os livros pra desfazer os nós · toque numa linha pra ler o argumento · toque num livro pra ver o que ele propõe</p>
+      <div class="legend" id="debate-legend"></div>
+      <div class="detail" id="debate-detail" aria-live="polite"><p class="empty">Toque numa <b>linha</b> pra ler o debate entre dois livros, ou num <b>livro</b> pra ver o que ele propõe.</p></div>
+    </section>
+
+    <div class="colophon">Fonte: seu catálogo de 25 livros · eixos, posições e países são leitura editorial, não regra · globo desenhado sobre o mapa-múndi Natural Earth (110m) · país pinado na granularidade que o conteúdo de cada livro sustenta · capas estilizadas (não consigo puxar a arte original daqui).</div>
+
+  </div>
+</div>
+
+<script>
+const THEMES = {
+  ciencia:{label:"Ciência do sabor",color:"var(--blue)"},
+  fermentacao:{label:"Fermentação & conservas",color:"var(--violet)"},
+  especiarias:{label:"Especiarias & ervas",color:"var(--gold)"},
+  italia:{label:"Itália & massas",color:"var(--pine)"},
+  fogo:{label:"Fogo & parrilla",color:"var(--ember)"},
+  brasil:{label:"Brasil & identidade",color:"var(--green)"},
+  mundo:{label:"Mundo, mesa & referência",color:"var(--pink)"},
+};
+const CVAR = {ciencia:"#1F5FA8",fermentacao:"#7A4DA0",especiarias:"#C98A00",italia:"#157A6E",fogo:"#D9472A",brasil:"#2E8B4F",mundo:"#DD6293"};
+
+/* ===== DADOS DA ESTANTE — GERADO A PARTIR DE catalogo.json — NÃO EDITE À MÃO ===== */
+const CATALOGO = {
+  "_meta": {
+    "sobre": "Catálogo da Estante — FONTE DA VERDADE. Edite ESTE arquivo; o estante.html é gerado a partir dele.",
+    "como_atualizar": "Veja COMO_ATUALIZAR.md no Projeto.",
+    "legenda_campos": "books: t=título, a=autor, y=ano, th=tema, mx=eixo horizontal 0-100 (0 técnica/ciência -> 100 história/identidade), my=eixo vertical 0-100 (0 honra/transmite a tradição -> 100 reinventa/questiona), p=proposta, c=consulte quando, f=fagulha, d=conversa com (títulos exatos da estante). pins: name=país em PT, lat, lon, theme=tema, cuisine, books=títulos que cobrem o lugar, geo=nome do país em inglês p/ pintar o mapa. suggestions: g=t(território)|a(aprofundar), title, author, th=tema, tag, why, corr=conversa com.",
+    "temas": [
+      "ciencia",
+      "fermentacao",
+      "especiarias",
+      "italia",
+      "fogo",
+      "brasil",
+      "mundo"
+    ]
+  },
+  "books": [
+    {
+      "t": "Salt Fat Acid Heat",
+      "a": "Samin Nosrat",
+      "y": "2017",
+      "th": "ciencia",
+      "mx": 16,
+      "my": 55,
+      "p": "Tese de que todo prato bom equilibra quatro elementos — sal, gordura, ácido e calor — e que dominá-los liberta você das receitas. Metade manual de princípios, metade ensaio ilustrado.",
+      "c": "Quando algo ficou “sem graça” e você não sabe se falta sal, gordura, ácido ou calor.",
+      "f": "Salgue pela superfície, na hora: sal misturado no patinho cru dissolve a proteína e vira textura de salsicha.",
+      "d": [
+        "The Flavor Matrix",
+        "Good Things"
+      ]
+    },
+    {
+      "t": "The Flavor Matrix",
+      "a": "Briscione & Parkhurst",
+      "y": "2018",
+      "th": "ciencia",
+      "mx": 7,
+      "my": 72,
+      "p": "Harmonização guiada por química: mapeia os compostos aromáticos de dezenas de ingredientes e mostra, em diagramas radiais, quem combina com quem e por quê.",
+      "c": "Pra inventar uma harmonização nova a partir do que já está na geladeira hoje.",
+      "f": "Pareamento por composto aromático: ingredientes que dividem moléculas tendem a combinar.",
+      "d": [
+        "Salt Fat Acid Heat"
+      ]
+    },
+    {
+      "t": "The Noma Guide to Fermentation",
+      "a": "Redzepi & Zilber",
+      "y": "2018",
+      "th": "fermentacao",
+      "mx": 17,
+      "my": 92,
+      "p": "O manual definitivo da cozinha do Noma para fermentar — lacto, kombuchá, vinagre, koji, missô, shoyu e garum — com precisão de laboratório e fotos passo a passo.",
+      "c": "Pra fermentar do zero com método.",
+      "f": "Fermentação como alavanca de umami profundo sem nenhuma gordura.",
+      "d": [
+        "The Noma Guide to Building Flavour",
+        "Cooking with Japanese Pickles"
+      ]
+    },
+    {
+      "t": "The Noma Guide to Building Flavour",
+      "a": "Redzepi & Noma Test Kitchen",
+      "y": "2025",
+      "th": "fermentacao",
+      "mx": 21,
+      "my": 84,
+      "p": "A sequência que sai do fermentar e entra no construir: como montar profundidade e umami a partir da despensa, dos secos e dos caldos.",
+      "c": "Quando o prato pede fundo e profundidade — não mais gordura.",
+      "f": "Construir sabor pela despensa: secos, caldos e fermentados.",
+      "d": [
+        "The Noma Guide to Fermentation",
+        "The Flavor Matrix"
+      ]
+    },
+    {
+      "t": "Cooking with Japanese Pickles",
+      "a": "Takako Yokoyama",
+      "y": "2022",
+      "th": "fermentacao",
+      "mx": 30,
+      "my": 26,
+      "p": "Tsukemono caseiro explicado por uma especialista de Nagano: dos picles relâmpago de sal aos curtimentos longos em farelo de arroz.",
+      "c": "Pra uma acidez crocante e leve no prato.",
+      "f": "Salga relâmpago de pepino e rabanete: frescor e crocância com zero gordura.",
+      "d": [
+        "The Japanese Art of Pickling & Fermenting",
+        "The Noma Guide to Fermentation"
+      ]
+    },
+    {
+      "t": "The Japanese Art of Pickling & Fermenting",
+      "a": "Yoko Nakazawa",
+      "y": "2025",
+      "th": "fermentacao",
+      "mx": 34,
+      "my": 33,
+      "p": "Panorama amplo das conservas e fermentados japoneses, do nukazuke ao kasuzuke, tratando o tempo como ingrediente.",
+      "c": "Pra ir além do básico nas conservas japonesas.",
+      "f": "Nukazuke e salmoura: aqui o tempo é o tempero.",
+      "d": [
+        "Cooking with Japanese Pickles"
+      ]
+    },
+    {
+      "t": "Speciarium",
+      "a": "Caz Hildebrand",
+      "y": "2018",
+      "th": "especiarias",
+      "mx": 41,
+      "my": 29,
+      "p": "Enciclopédia visual de especiarias do mundo, organizada pra você entender origem, perfil e combinações de cada uma num relance.",
+      "c": "Quando bater dúvida sobre uma especiaria que você nunca usou.",
+      "f": "Atlas visual de especiarias do mundo — origem, uso e combinações.",
+      "d": [
+        "Misturando Sabores"
+      ]
+    },
+    {
+      "t": "Misturando Sabores",
+      "a": "Linguanotto, Freire & Lacerda",
+      "y": "—",
+      "th": "especiarias",
+      "mx": 53,
+      "my": 34,
+      "p": "Guia brasileiro de ervas, especiarias e suas misturas — como temperar dentro do nosso repertório, sem importar tudo de fora.",
+      "c": "Pra entender ervas e especiarias na chave brasileira.",
+      "f": "Combinações e usos de tempero no repertório do Brasil.",
+      "d": [
+        "Speciarium",
+        "Comida Comum"
+      ]
+    },
+    {
+      "t": "Fundamentos da Cozinha Italiana Clássica",
+      "a": "Marcella Hazan",
+      "y": "1992",
+      "th": "italia",
+      "mx": 43,
+      "my": 14,
+      "p": "O cânone da cozinha italiana regional em português: a autora que ensinou os EUA (e o Brasil) a fazer massa, molho e risoto do jeito certo, sem atalhos.",
+      "c": "Pra fazer o italiano de verdade — a base de quase tudo.",
+      "f": "Scaloppine / piccata: filé fino, selada rápida, jantar leve em 15 min.",
+      "d": [
+        "As Mentiras da Nonna",
+        "The Pasta Man"
+      ]
+    },
+    {
+      "t": "The Pasta Man",
+      "a": "Mateo Zielonka",
+      "y": "2021",
+      "th": "italia",
+      "mx": 24,
+      "my": 66,
+      "p": "Massa fresca levada ao extremo do design: formas, cores laminadas e padrões, do básico ao decorativo.",
+      "c": "No fim de semana, quando quiser brincar de massa fresca.",
+      "f": "Cor e forma laminadas na massa — design comestível.",
+      "d": [
+        "Fundamentos da Cozinha Italiana Clássica"
+      ]
+    },
+    {
+      "t": "As Mentiras da Nonna",
+      "a": "Alberto Grandi",
+      "y": "2018",
+      "th": "italia",
+      "mx": 86,
+      "my": 88,
+      "p": "Provocação histórica: o pesquisador Alberto Grandi argumenta que boa parte da “tradição” italiana — do parmesão ao panetone — é invenção recente e marketing.",
+      "c": "Quando quiser separar a tradição real do mito.",
+      "f": "Boa parte da “tradição italiana” é invenção do século XX.",
+      "d": [
+        "Fundamentos da Cozinha Italiana Clássica",
+        "Formação da Culinária Brasileira"
+      ]
+    },
+    {
+      "t": "Siete Fuegos: Mi Cocina Argentina",
+      "a": "Francis Mallmann",
+      "y": "2009",
+      "th": "fogo",
+      "mx": 49,
+      "my": 39,
+      "p": "A filosofia do fogo de Francis Mallmann: sete técnicas de cozinhar com lenha e brasa, das carnes às frutas e legumes, com estética e paciência.",
+      "c": "Pra cozinhar no fogo com intenção.",
+      "f": "As 7 técnicas: parrilla, chapa, infiernillo, horno de barro, rescoldo, asador, caldero.",
+      "d": [
+        "Libro Gordo"
+      ]
+    },
+    {
+      "t": "Libro Gordo",
+      "a": "Pedro Peña & Germán Sitz",
+      "y": "2024",
+      "th": "fogo",
+      "mx": 57,
+      "my": 80,
+      "p": "Livro-arte do Niño Gordo (Buenos Aires): parrilla argentina cruzada com sabores e fermentados asiáticos, ilustrado por vários artistas.",
+      "c": "Quando a brasa pedir um tempero asiático.",
+      "f": "Parrilla cruzada com fermentados e condimentos do Oriente.",
+      "d": [
+        "Siete Fuegos: Mi Cocina Argentina",
+        "The Noma Guide to Fermentation"
+      ]
+    },
+    {
+      "t": "Formação da Culinária Brasileira",
+      "a": "Carlos Alberto Dória",
+      "y": "2014",
+      "th": "brasil",
+      "mx": 90,
+      "my": 56,
+      "p": "Ensaio de sociologia da comida: como mestiçagem, escravidão e improviso formaram uma “cozinha inzoneira” — e por que não existe “a” cozinha brasileira, mas muitas.",
+      "c": "Pra entender por que a gente come o que come no Brasil.",
+      "f": "A “cozinha inzoneira”: improviso e mestiçagem como método.",
+      "d": [
+        "As Mentiras da Nonna",
+        "Comida Comum",
+        "Ingredientes para uma Confeitaria Brasileira"
+      ]
+    },
+    {
+      "t": "Comida Comum",
+      "a": "Neide Rigo",
+      "y": "2024",
+      "th": "brasil",
+      "mx": 77,
+      "my": 43,
+      "p": "Crônicas e receitas em torno das PANC: enxergar como alimento o que a cidade chama de “mato”, com olhar afetivo e botânico.",
+      "c": "Pra enxergar ingrediente onde você via “mato”.",
+      "f": "Plantas alimentícias não convencionais, do quintal ao prato.",
+      "d": [
+        "Formação da Culinária Brasileira",
+        "Misturando Sabores"
+      ]
+    },
+    {
+      "t": "Ingredientes para uma Confeitaria Brasileira",
+      "a": "Joyce Galvão",
+      "y": "2021",
+      "th": "brasil",
+      "mx": 66,
+      "my": 66,
+      "p": "Manifesto e repertório por uma confeitaria de ingredientes nativos — frutas, raízes e açúcares do Brasil como base, não como exceção.",
+      "c": "Pra uma sobremesa com identidade nativa, não importada.",
+      "f": "Ingredientes brasileiros como base — não como exceção.",
+      "d": [
+        "Formação da Culinária Brasileira",
+        "Pastry Temple"
+      ]
+    },
+    {
+      "t": "1080 Recetas de Cocina",
+      "a": "Simone Ortega",
+      "y": "1972",
+      "th": "mundo",
+      "mx": 49,
+      "my": 11,
+      "p": "A “bíblia” doméstica espanhola: cerca de 1080 receitas concisas, sem foto, que ensinam o jeito clássico de cada prato ibérico e europeu.",
+      "c": "Quando precisar do jeito clássico e direto de um prato ibérico.",
+      "f": "Estofado: troque branco por tinto + páprica defumada e empurre pro lado castelhano.",
+      "d": [
+        "Um Tesouro da Cozinha Clássica",
+        "Todas as Sextas"
+      ]
+    },
+    {
+      "t": "Um Tesouro da Cozinha Clássica",
+      "a": "John Butler",
+      "y": "1998",
+      "th": "mundo",
+      "mx": 37,
+      "my": 18,
+      "p": "Compêndio ilustrado de mais de 300 clássicos do dia a dia, organizados para a cozinha moderna — uma referência ampla de receitas-base.",
+      "c": "Como referência ampla de clássicos do dia a dia.",
+      "f": "300+ receitas-base organizadas pra cozinha moderna.",
+      "d": [
+        "1080 Recetas de Cocina"
+      ]
+    },
+    {
+      "t": "Islas: A Celebration of Tropical Cooking",
+      "a": "Von Diaz",
+      "y": "2024",
+      "th": "mundo",
+      "mx": 80,
+      "my": 31,
+      "p": "Celebração das cozinhas insulares tropicais de três oceanos (do Caribe a Madagascar e ao Pacífico), com 125 receitas e relatos de ilhéus.",
+      "c": "Pra técnicas tropicais e histórias de ilha.",
+      "f": "Marinar + grelhar: um cítrico antes da brasa muda tudo.",
+      "d": [
+        "In Bibi's Kitchen"
+      ]
+    },
+    {
+      "t": "In Bibi's Kitchen",
+      "a": "Hawa Hassan & Julia Turshen",
+      "y": "2020",
+      "th": "mundo",
+      "mx": 83,
+      "my": 9,
+      "p": "Receitas e histórias de avós (“bibis”) de oito países africanos do Oceano Índico — cookbook que é também travelogue e memória.",
+      "c": "Pra repensar um ensopado pela rota das especiarias.",
+      "f": "Receitas e histórias de avós de 8 países do Índico.",
+      "d": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "t": "Todas as Sextas",
+      "a": "Paola Carosella",
+      "y": "2016",
+      "th": "mundo",
+      "mx": 58,
+      "my": 46,
+      "p": "Memórias e receitas a partir do cardápio de sexta do Arturito: cozinha mediterrânea de ingredientes simples e bem escolhidos, com fortes receitas de base.",
+      "c": "Quando quiser adiantar molhos-mãe pra semana.",
+      "f": "Bases que salvam: caldos, picles, romesco, aïoli, confit.",
+      "d": [
+        "1080 Recetas de Cocina",
+        "Siete Fuegos: Mi Cocina Argentina"
+      ]
+    },
+    {
+      "t": "You and I Eat the Same",
+      "a": "Chris Ying (ed.) / MAD",
+      "y": "2018",
+      "th": "mundo",
+      "mx": 88,
+      "my": 72,
+      "p": "Coletânea de ensaios do MAD/Redzepi defendendo que as cozinhas do mundo se parecem mais do que diferem — a comida como ponte, não fronteira.",
+      "c": "Pra pensar o que as cozinhas têm em comum, não o que separa.",
+      "f": "Ensaios: a mesma comida sob nomes diferentes pelo mundo.",
+      "d": [
+        "In Bibi's Kitchen",
+        "Formação da Culinária Brasileira"
+      ]
+    },
+    {
+      "t": "Good Things",
+      "a": "Samin Nosrat",
+      "y": "2025",
+      "th": "mundo",
+      "mx": 55,
+      "my": 50,
+      "p": "O retorno de Samin Nosrat ao cotidiano: receitas e rituais para comer bem todo dia, com o mesmo afeto de Salt Fat Acid Heat.",
+      "c": "Pro dia a dia com ritual e prazer, sem complicar.",
+      "f": "Receitas e rituais do cotidiano.",
+      "d": [
+        "Salt Fat Acid Heat"
+      ]
+    },
+    {
+      "t": "Pastry Temple",
+      "a": "Christina Wood",
+      "y": "2025",
+      "th": "mundo",
+      "mx": 18,
+      "my": 38,
+      "p": "Confeitaria de massas laminadas e folhados levada a sério: manteiga, dobras, frio e paciência para croissants e companhia.",
+      "c": "Quando a massa for laminada e a paciência, longa.",
+      "f": "Folhados e laminados: manteiga, dobras e frio (aqui a gordura é o ponto — dia de festa).",
+      "d": [
+        "Ingredientes para uma Confeitaria Brasileira"
+      ]
+    },
+    {
+      "t": "How to Make the Best Coffee at Home",
+      "a": "James Hoffmann",
+      "y": "2022",
+      "th": "mundo",
+      "mx": 27,
+      "my": 51,
+      "p": "Do campeão mundial barista James Hoffmann: como fazer café nível barista em casa, da compra do grão à água, moagem e métodos.",
+      "c": "Quando a xícara estiver “quase lá”.",
+      "f": "Comece pela água — o ingrediente invisível do café.",
+      "d": []
+    }
+  ],
+  "pins": [
+    {
+      "name": "Dinamarca",
+      "lat": 55.7,
+      "lon": 12.6,
+      "theme": "fermentacao",
+      "cuisine": "Nórdica modernista, fermentação e ensaio",
+      "books": [
+        "The Noma Guide to Fermentation",
+        "The Noma Guide to Building Flavour",
+        "You and I Eat the Same"
+      ],
+      "geo": "Denmark"
+    },
+    {
+      "name": "Reino Unido",
+      "lat": 54,
+      "lon": -2.5,
+      "theme": "mundo",
+      "cuisine": "Referência: café specialty e atlas de especiarias",
+      "books": [
+        "How to Make the Best Coffee at Home",
+        "Speciarium"
+      ],
+      "geo": "United Kingdom"
+    },
+    {
+      "name": "Japão",
+      "lat": 36.2,
+      "lon": 138.3,
+      "theme": "fermentacao",
+      "cuisine": "Conservas e fermentados (tsukemono)",
+      "books": [
+        "Cooking with Japanese Pickles",
+        "The Japanese Art of Pickling & Fermenting"
+      ],
+      "geo": "Japan"
+    },
+    {
+      "name": "Itália",
+      "lat": 42.5,
+      "lon": 12.5,
+      "theme": "italia",
+      "cuisine": "Cozinha regional, massas e sua (des)mitologia",
+      "books": [
+        "Fundamentos da Cozinha Italiana Clássica",
+        "The Pasta Man",
+        "As Mentiras da Nonna",
+        "Salt Fat Acid Heat"
+      ],
+      "geo": "Italy"
+    },
+    {
+      "name": "Irã",
+      "lat": 32,
+      "lon": 53,
+      "theme": "ciencia",
+      "cuisine": "Raiz persa da autora de Salt Fat Acid Heat",
+      "books": [
+        "Salt Fat Acid Heat"
+      ],
+      "geo": "Iran"
+    },
+    {
+      "name": "Argentina",
+      "lat": -34.6,
+      "lon": -58.4,
+      "theme": "fogo",
+      "cuisine": "Fogo, parrilla e fusão; base mediterrânea",
+      "books": [
+        "Siete Fuegos: Mi Cocina Argentina",
+        "Libro Gordo",
+        "Todas as Sextas"
+      ],
+      "geo": "Argentina"
+    },
+    {
+      "name": "Brasil",
+      "lat": -10,
+      "lon": -52,
+      "theme": "brasil",
+      "cuisine": "História, PANC, confeitaria e temperos",
+      "books": [
+        "Formação da Culinária Brasileira",
+        "Comida Comum",
+        "Ingredientes para uma Confeitaria Brasileira",
+        "Misturando Sabores"
+      ],
+      "geo": "Brazil"
+    },
+    {
+      "name": "Espanha",
+      "lat": 40.4,
+      "lon": -3.7,
+      "theme": "mundo",
+      "cuisine": "Receituário-referência ibérico",
+      "books": [
+        "1080 Recetas de Cocina"
+      ],
+      "geo": "Spain"
+    },
+    {
+      "name": "Estados Unidos",
+      "lat": 39.8,
+      "lon": -98.6,
+      "theme": "ciencia",
+      "cuisine": "Ciência do sabor, cotidiano e confeitaria",
+      "books": [
+        "The Flavor Matrix",
+        "Good Things",
+        "Pastry Temple"
+      ],
+      "geo": "United States of America"
+    },
+    {
+      "name": "França",
+      "lat": 46.6,
+      "lon": 2.4,
+      "theme": "mundo",
+      "cuisine": "Base clássica codificada (molhos-mãe, brigada)",
+      "books": [
+        "Um Tesouro da Cozinha Clássica"
+      ],
+      "geo": "France"
+    },
+    {
+      "name": "Porto Rico",
+      "lat": 18.2,
+      "lon": -66.4,
+      "theme": "mundo",
+      "cuisine": "Caribe tropical (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "name": "Curaçao",
+      "lat": 12.2,
+      "lon": -69,
+      "theme": "mundo",
+      "cuisine": "Caribe tropical (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "name": "África do Sul",
+      "lat": -30.6,
+      "lon": 22.9,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "South Africa"
+    },
+    {
+      "name": "Moçambique",
+      "lat": -18.7,
+      "lon": 35.5,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Mozambique"
+    },
+    {
+      "name": "Madagascar",
+      "lat": -18.8,
+      "lon": 46.9,
+      "theme": "mundo",
+      "cuisine": "Índico (Bibi's + Islas)",
+      "books": [
+        "In Bibi's Kitchen",
+        "Islas: A Celebration of Tropical Cooking"
+      ],
+      "geo": "Madagascar"
+    },
+    {
+      "name": "Comores",
+      "lat": -11.6,
+      "lon": 43.3,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ]
+    },
+    {
+      "name": "Tanzânia",
+      "lat": -6.4,
+      "lon": 34.9,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Tanzania"
+    },
+    {
+      "name": "Quênia",
+      "lat": 0.5,
+      "lon": 37.9,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Kenya"
+    },
+    {
+      "name": "Somália",
+      "lat": 5.2,
+      "lon": 46.2,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Somalia"
+    },
+    {
+      "name": "Eritreia",
+      "lat": 15.2,
+      "lon": 39.8,
+      "theme": "mundo",
+      "cuisine": "Índico africano (In Bibi's Kitchen)",
+      "books": [
+        "In Bibi's Kitchen"
+      ],
+      "geo": "Eritrea"
+    },
+    {
+      "name": "Seychelles",
+      "lat": -4.7,
+      "lon": 55.5,
+      "theme": "mundo",
+      "cuisine": "Índico (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "name": "Guam",
+      "lat": 13.4,
+      "lon": 144.8,
+      "theme": "mundo",
+      "cuisine": "Pacífico (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    },
+    {
+      "name": "Vanuatu",
+      "lat": -15.4,
+      "lon": 166.9,
+      "theme": "mundo",
+      "cuisine": "Pacífico (Islas)",
+      "books": [
+        "Islas: A Celebration of Tropical Cooking"
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "g": "t",
+      "title": "India: The Cookbook",
+      "author": "Pushpesh Pant · Phaidon",
+      "th": "especiarias",
+      "tag": "Território · Índia",
+      "why": "O tijolão definitivo da cozinha indiana caseira: cerca de 1.000 receitas regionais. Preenche a Índia que sua estante só tocava de raspão, pelas especiarias.",
+      "corr": [
+        "Speciarium",
+        "1080 Recetas de Cocina"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Mastering the Art of French Cooking, Vol. 1",
+      "author": "Julia Child, S. Beck & L. Bertholle · 1961",
+      "th": "italia",
+      "tag": "Território · França",
+      "why": "A bíblia dos fundamentos franceses — a Hazan da França. A voz autoritária dos clássicos de outra grande tradição, que sua prateleira de clássicos pedia.",
+      "corr": [
+        "Fundamentos da Cozinha Italiana Clássica",
+        "Um Tesouro da Cozinha Clássica"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Gran Cocina Latina",
+      "author": "Maricel Presilla · 2012",
+      "th": "fogo",
+      "tag": "Território · América Latina",
+      "why": "A varredura pan-latino-americana (do México aos Andes ao Caribe), vencedora do James Beard. Você tem Argentina e Brasil; falta o resto do continente.",
+      "corr": [
+        "Siete Fuegos: Mi Cocina Argentina",
+        "Formação da Culinária Brasileira"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Jerusalem",
+      "author": "Ottolenghi & Tamimi · 2012",
+      "th": "especiarias",
+      "tag": "Território · Oriente Médio",
+      "why": "Levante na estante, muito vegetal (encaixa no seu lado leve), com a dupla israelense-palestina ecoando o “comemos o mesmo” do Chris Ying.",
+      "corr": [
+        "You and I Eat the Same",
+        "Speciarium"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "A Culinária Caipira da Paulistânia",
+      "author": "Dória & Bastos · 2018",
+      "th": "brasil",
+      "tag": "Território · Brasil caipira",
+      "why": "O Dória teórico virando prática regional: cerca de 270 receitas da cozinha caipira (raiz guarani + portuguesa). Pino no interior paulista — a “Paulistânia” se espalha por MG, GO, PR…",
+      "corr": [
+        "Formação da Culinária Brasileira",
+        "Comida Comum"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Bad B*tch in the Kitch",
+      "author": "Cassie Yeung · 2025",
+      "th": "mundo",
+      "tag": "Território · Ásia",
+      "why": "Asiático de delivery em casa (chinês, tailandês, vietnamita, singapuriano), divertido e sem cerimônia — o contrapeso alegre dos seus livros mais cerebrais.",
+      "corr": [
+        "Cooking with Japanese Pickles",
+        "The Japanese Art of Pickling & Fermenting"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Invitation to a Banquet",
+      "author": "Fuchsia Dunlop · 2023",
+      "th": "fermentacao",
+      "tag": "Território · China (história)",
+      "why": "Aviso de classificação: não é livro de receitas, é a história e a cultura da comida chinesa. O equivalente chinês do Dória — território China, mas alma no seu eixo de identidade.",
+      "corr": [
+        "Formação da Culinária Brasileira",
+        "As Mentiras da Nonna"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Thai Food",
+      "author": "David Thompson",
+      "th": "fogo",
+      "tag": "Território · Tailândia",
+      "why": "A bíblia da cozinha tailandesa: história, corte real e regional em quase 690 páginas. Exigente, mas é a referência definitiva — e, surpresa, a mais barata entre os tailandeses sérios.",
+      "corr": [
+        "Fundamentos da Cozinha Italiana Clássica",
+        "Speciarium"
+      ]
+    },
+    {
+      "g": "t",
+      "title": "Noodles, Rice, and Everything Spice",
+      "author": "Christina De Witte & Mallika Kauppinen · 2024",
+      "th": "fogo",
+      "tag": "Território · Tailândia (HQ)",
+      "why": "A Tailândia em quadrinhos: 50 receitas regionais ilustradas, com ferramentas, tempos e níveis de pimenta desenhados painel a painel. O par sorridente do Thompson — onde ele é a bíblia exigente, este é a porta de entrada divertida.",
+      "corr": [
+        "The Pasta Man",
+        "Cooking with Japanese Pickles"
+      ]
+    },
+    {
+      "g": "a",
+      "title": "Como Cozinhar um Lobo",
+      "author": "M.F.K. Fisher · 1942",
+      "th": "mundo",
+      "tag": "Lacuna · literatura e economia",
+      "why": "Não é cookbook clássico: é literatura de comida sobre cozinhar bem na escassez, com humor e economia. A madrinha de quem a Samin idolatra.",
+      "corr": [
+        "Good Things",
+        "Comida Comum"
+      ]
+    },
+    {
+      "g": "a",
+      "title": "The Four Horsemen",
+      "author": "Nick Curtola · 2024",
+      "th": "fermentacao",
+      "tag": "Lacuna · mesa e vinho natural",
+      "why": "A mesa, o vinho natural e a cozinha sazonal de simplicidade enganosa do restaurante de Brooklyn. O vinho natural faz par com o café do Hoffmann.",
+      "corr": [
+        "Todas as Sextas",
+        "Good Things"
+      ]
+    },
+    {
+      "g": "a",
+      "title": "A Arte da Fermentação",
+      "author": "Sandor Katz · ed. PT",
+      "th": "fermentacao",
+      "tag": "Lacuna · fermentação folk",
+      "why": "O contraponto antropológico aos seus dois guias do Noma: fermentação tradicional do mundo inteiro, saber popular em vez de precisão modernista. E está disponível em português.",
+      "corr": [
+        "The Noma Guide to Fermentation",
+        "The Japanese Art of Pickling & Fermenting"
+      ]
+    }
+  ]
+};
+/* ===== FIM DOS DADOS (para atualizar: regenere este bloco a partir de catalogo.json) ===== */
+const BOOKS = CATALOGO.books;
+const byTitle = t => BOOKS.find(b=>b.t===t);
+
+function coverTile(title, author, themeKey, ghost){
+  const col = CVAR[themeKey] || "#777";
+  const tag = ghost ? '<span class="cv-tag">sugerido</span>' : '';
+  return '<div class="cover'+(ghost?' ghost':'')+'" style="--cv:'+col+'">'+tag+
+    '<span class="cv-title">'+title+'</span><span class="cv-author">'+author+'</span></div>';
+}
+
+/* ----- map ----- */
+const map=document.getElementById('map'), detail=document.getElementById('detail');
+let selectedBtn=null;
+BOOKS.forEach((b,i)=>{
+  const btn=document.createElement('button');
+  btn.className='node'; btn.style.left=b.mx+'%'; btn.style.top=b.my+'%';
+  btn.setAttribute('aria-pressed','false'); btn.setAttribute('aria-label',b.t+' — '+b.a);
+  const dot=document.createElement('span'); dot.className='dot'; dot.style.background=THEMES[b.th].color; dot.style.animationDelay=(i*22)+'ms';
+  const tip=document.createElement('span'); tip.className='tip'; tip.textContent=b.t;
+  btn.append(dot,tip); btn.addEventListener('click',()=>selectBook(b,btn)); map.appendChild(btn);
+});
+function corrTags(arr){
+  if(!arr||!arr.length) return '<span class="d-tag" style="border-style:dotted">anda sozinho na estante</span>';
+  return arr.map(x=>{
+    const sug=x.indexOf('→')===0;
+    const label=sug?x.replace('→','').trim():x;
+    return '<span class="d-tag'+(sug?' sug':'')+'">'+label+'</span>';
+  }).join('');
+}
+function selectBook(b,btn){
+  if(selectedBtn) selectedBtn.setAttribute('aria-pressed','false');
+  selectedBtn=btn; btn.setAttribute('aria-pressed','true');
+  const th=THEMES[b.th];
+  detail.innerHTML=
+    '<div class="d-head">'+coverTile(b.t,b.a,b.th,false)+
+      '<div class="d-headtext"><span class="d-theme"><span class="sw" style="background:'+th.color+'"></span>'+th.label+'</span>'+
+      '<h3 class="d-title">'+b.t+'</h3><p class="d-meta">'+b.a+' · '+b.y+'</p></div></div>'+
+    '<p class="d-prop">'+b.p+'</p>'+
+    '<div class="d-row"><span class="d-k">Consulte quando</span><p>'+b.c+'</p></div>'+
+    '<div class="d-row"><span class="d-k">A fagulha</span><p>'+b.f+'</p></div>'+
+    '<div class="d-dialog"><span class="d-k">Conversa com</span><div class="d-tags">'+corrTags(b.d)+'</div></div>';
+}
+const legend=document.getElementById('legend');
+Object.values(THEMES).forEach(t=>{const e=document.createElement('span');e.className='leg';e.innerHTML='<span class="sw" style="background:'+t.color+'"></span>'+t.label;legend.appendChild(e);});
+
+/* ----- tabs ----- */
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected','false'));
+    tab.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById(tab.dataset.panel).classList.add('active');
+    if(tab.dataset.panel==='globo'){ sizeCanvas(); drawGlobe(); }
+    if(tab.dataset.panel==='debate' && window.__initDebate){ window.__initDebate(); }
+  });
+});
+
+const WORLD=[{"n":"Fiji","r":[[[178.1,-17.5],[178.6,-18.2],[177.4,-18.2],[178.1,-17.5]]]},{"n":"Tanzania","r":[[[33.9,-0.9],[39.2,-4.7],[38.8,-6.5],[40.3,-10.3],[39.5,-10.9],[34.6,-11.5],[33.7,-9.4],[30.7,-8.3],[29.6,-6.5],[29.3,-4.5],[30.8,-3.4],[30.4,-1.1],[33.9,-0.9]]]},{"n":"W. Sahara","r":[[[-8.7,27.7],[-8.7,25.9],[-12.0,25.9],[-11.9,23.4],[-12.9,23.3],[-12.9,21.3],[-17.1,21.0],[-14.8,21.5],[-11.4,26.9],[-8.8,27.1],[-8.7,27.7]]]},{"n":"Canada","r":[[[-122.8,49],[-127.4,50.8],[-127.9,52.3],[-130.5,54.3],[-130.0,55.9],[-135.5,59.8],[-137.5,58.9],[-141.0,60.3],[-141.0,69.7],[-136.5,68.9],[-129.1,69.8],[-128.1,70.5],[-125.8,69.5],[-124.4,70.2],[-124.3,69.4],[-121.5,69.8],[-115.2,68.9],[-113.9,68.4],[-115.3,67.9],[-109.9,68.0],[-108.9,67.4],[-107.8,67.9],[-108.8,68.3],[-108.2,68.7],[-106.2,68.8],[-101.5,67.6],[-98.4,67.8],[-98.6,68.4],[-97.7,68.6],[-96.1,68.2],[-96.1,67.3],[-94.2,69.1],[-96.5,70.1],[-96.4,71.2],[-95.2,71.9],[-92.9,71.3],[-91.5,70.2],[-92.4,69.7],[-90.5,69.5],[-90.6,68.5],[-89.2,69.3],[-88.0,68.6],[-88.3,67.9],[-87.4,67.2],[-85.6,68.8],[-85.5,69.9],[-82.6,69.7],[-81.3,69.2],[-82.0,68.1],[-81.4,67.1],[-85.8,66.6],[-87.3,64.8],[-90.7,63.6],[-94.2,60.9],[-94.7,58.9],[-93.2,58.8],[-92.3,57.1],[-82.3,55.1],[-82.1,53.3],[-79.9,51.2],[-78.6,52.6],[-79.8,54.7],[-76.5,56.5],[-78.5,58.8],[-77.3,59.9],[-78.1,62.3],[-73.8,62.4],[-71.4,61.1],[-69.6,61.1],[-69.3,59.0],[-67.6,58.2],[-64.6,60.3],[-61.4,57.0],[-61.8,56.3],[-57.3,54.6],[-55.8,53.3],[-55.7,52.1],[-60.0,50.2],[-66.4,50.2],[-71.1,46.8],[-68.7,48.3],[-65.1,49.2],[-64.2,48.7],[-65.1,48.1],[-64.5,46.2],[-61.5,45.9],[-60.5,47.0],[-59.8,45.9],[-65.4,43.5],[-66.2,44.5],[-64.4,45.3],[-67.1,45.1],[-67.8,47.1],[-69.2,47.4],[-71.5,45.0],[-74.9,45.0],[-76.8,43.6],[-79.2,43.5],[-78.9,42.9],[-82.4,41.7],[-83.1,42.0],[-82.1,43.6],[-82.6,45.3],[-88.4,48.3],[-91.6,48.1],[-94.8,49.4],[-122.8,49]],[[-79.8,72.8],[-80.9,73.3],[-80.4,73.8],[-76.3,73.1],[-79.8,72.8]],[[-93.6,75.0],[-96.8,74.9],[-94.9,75.6],[-93.6,75.0]],[[-96.8,78.8],[-95.8,78.1],[-98.6,78.5],[-96.8,78.8]],[[-88.2,74.4],[-92.4,74.8],[-92.9,75.9],[-97.1,76.8],[-91.6,76.8],[-89.2,75.6],[-81.1,75.7],[-79.8,74.9],[-81.9,74.4],[-88.2,74.4]],[[-111.3,78.2],[-110.2,77.7],[-113.5,77.7],[-111.3,78.2]],[[-111.0,78.8],[-109.7,78.6],[-112.5,78.4],[-111.0,78.8]],[[-55.6,51.3],[-56.8,49.8],[-56.1,50.2],[-53.5,49.2],[-53.8,48.5],[-53.1,48.7],[-52.6,47.5],[-53.1,46.7],[-54.2,46.8],[-54.2,47.8],[-55.4,46.9],[-56.3,47.6],[-59.3,47.6],[-57.4,50.7],[-55.6,51.3]],[[-83.9,65.1],[-80.1,63.7],[-87.2,63.5],[-85.9,65.7],[-83.9,65.1]],[[-78.8,72.4],[-68.8,70.5],[-67.0,69.2],[-68.8,68.7],[-61.9,66.9],[-63.9,65.0],[-68.0,66.3],[-68.1,65.7],[-64.7,63.4],[-65.0,62.7],[-68.8,63.7],[-66.2,61.9],[-71.0,62.9],[-74.8,64.7],[-77.7,64.2],[-78.6,64.6],[-77.9,65.3],[-74.0,65.5],[-72.7,67.3],[-73.3,68.1],[-79.0,70.2],[-81.3,69.7],[-88.7,70.4],[-89.5,70.8],[-88.5,71.2],[-89.9,71.2],[-90.2,72.2],[-88.4,73.5],[-85.8,73.8],[-86.6,73.2],[-85.8,72.5],[-82.3,73.8],[-80.7,72.1],[-78.8,72.4]],[[-94.5,74.1],[-90.5,73.9],[-94.3,72.0],[-96.0,72.9],[-94.5,74.1]],[[-122.9,76.1],[-119.1,77.5],[-116.2,77.6],[-117.1,76.5],[-122.9,76.1]],[[-132.7,54.0],[-131.7,54.1],[-132.0,53.0],[-131.2,52.2],[-133.1,53.4],[-133.2,54.2],[-132.7,54.0]],[[-105.5,79.3],[-100.8,78.8],[-99.7,77.9],[-105.2,78.4],[-104.2,78.7],[-105.5,79.3]],[[-123.5,48.5],[-125.7,48.8],[-128.4,50.8],[-125.8,50.3],[-123.5,48.5]],[[-121.5,74.4],[-115.5,73.5],[-123.1,70.9],[-125.9,71.9],[-123.9,73.7],[-124.9,74.3],[-121.5,74.4]],[[-107.8,75.8],[-105.9,76.0],[-106.3,75.0],[-112.2,74.4],[-113.9,74.7],[-111.8,75.2],[-117.7,75.2],[-115.4,76.5],[-109.1,75.5],[-110.5,76.4],[-108.5,76.7],[-107.8,75.8]],[[-106.5,73.1],[-105.4,72.7],[-104.5,71.0],[-101.0,70.0],[-102.7,69.5],[-102.4,68.8],[-113.3,68.5],[-117.3,70.0],[-112.4,70.4],[-117.9,70.5],[-118.4,70.9],[-116.1,71.3],[-119.4,71.6],[-115.2,73.3],[-114.2,73.1],[-114.7,72.7],[-109.9,73.0],[-108.2,71.7],[-107.7,72.1],[-108.4,73.1],[-106.5,73.1]],[[-100.4,72.7],[-101.5,73.4],[-97.4,73.8],[-98.1,73.0],[-96.5,72.6],[-96.7,71.7],[-98.4,71.3],[-102.5,72.5],[-100.4,72.7]],[[-106.6,73.6],[-104.5,73.4],[-105.4,72.8],[-106.6,73.6]],[[-98.5,76.7],[-97.7,76.3],[-98.2,75],[-102.5,75.6],[-102.6,76.3],[-98.5,76.7]],[[-96.0,80.6],[-92.4,81.3],[-85.8,79.3],[-89.0,78.3],[-92.9,78.3],[-94.0,78.8],[-93.1,79.4],[-96.1,79.7],[-96.7,80.2],[-96.0,80.6]],[[-91.6,81.9],[-76.2,83.2],[-61.9,82.6],[-67.7,81.5],[-65.5,81.5],[-71.2,79.8],[-76.9,79.3],[-75.5,79.2],[-76.2,79.0],[-75.4,78.5],[-79.8,77.2],[-77.9,76.8],[-80.6,76.2],[-89.5,76.5],[-89.6,77.0],[-87.8,77.2],[-88.3,77.9],[-85.0,77.5],[-88.0,78.4],[-85.1,79.3],[-86.9,80.3],[-81.8,80.5],[-87.6,80.5],[-91.6,81.9]],[[-75.2,67.4],[-77.2,67.6],[-75.9,68.3],[-75.2,67.4]],[[-96.3,69.5],[-95.6,69.1],[-96.3,68.8],[-99.8,69.4],[-98.2,70.1],[-96.3,69.5]],[[-64.0,47.0],[-62.0,46.4],[-62.9,46.0],[-64.1,46.4],[-64.0,47.0]]]},{"n":"United States of America","r":[[[-122.8,49],[-94.8,49.4],[-91.6,48.1],[-88.4,48.3],[-82.6,45.3],[-82.1,43.6],[-83.1,42.1],[-82.7,41.7],[-78.9,42.9],[-79.2,43.5],[-76.8,43.6],[-74.9,45.0],[-71.5,45.0],[-69.2,47.4],[-67.8,47.1],[-67.0,44.8],[-70.1,43.7],[-70.8,42.3],[-70.0,41.6],[-74.0,40.8],[-74.9,38.9],[-75.5,39.5],[-75.1,38.4],[-75.9,37.2],[-76.3,39.1],[-76.3,38.1],[-77.0,38.2],[-75.7,35.6],[-80.9,32.0],[-81.5,30.7],[-80.1,26.9],[-80.4,25.2],[-81.7,25.9],[-83.7,29.9],[-85.1,29.6],[-86.4,30.4],[-89.6,30.2],[-89.2,29.3],[-90.2,29.1],[-94.7,29.5],[-97.1,27.8],[-97.5,25.8],[-99.0,26.4],[-101.0,29.4],[-103.9,29.3],[-106.5,31.8],[-111.0,31.3],[-114.7,32.7],[-117.1,32.5],[-118.5,34.0],[-120.4,34.4],[-124.4,40.3],[-123.9,45.5],[-124.7,48.2],[-123.1,48.0],[-122.6,47.1],[-122.8,49]],[[-155.4,20.1],[-154.8,19.5],[-155.7,18.9],[-156.1,19.7],[-155.4,20.1]],[[-153.2,58.0],[-152.1,57.6],[-154.5,57.0],[-154.7,57.5],[-153.2,58.0]],[[-141.0,69.7],[-141.0,60.3],[-137.5,58.9],[-135.5,59.8],[-130.0,55.9],[-130.5,54.8],[-134.1,58.1],[-142.6,60.1],[-147.1,60.9],[-148.2,60.7],[-148.0,60.0],[-151.7,59.2],[-150.6,61.3],[-154.0,59.4],[-153.3,58.9],[-154.2,58.1],[-158.4,56.0],[-164.8,54.4],[-158.7,57.0],[-157.0,58.9],[-162.0,58.7],[-162.5,60.0],[-165.3,60.5],[-166.1,61.5],[-165.7,62.1],[-164.6,63.1],[-160.8,63.8],[-161.5,64.4],[-160.8,64.8],[-165.0,64.4],[-168.1,65.7],[-164.5,66.6],[-161.7,66.1],[-166.8,68.4],[-166.2,68.9],[-156.6,71.4],[-141.0,69.7]]]},{"n":"Kazakhstan","r":[[[87.4,49.2],[85.8,48.5],[85.2,47.0],[83.2,47.3],[82.5,45.5],[80.0,44.9],[80.9,43.2],[80.3,42.3],[74.2,43.3],[73.5,42.5],[71.2,42.7],[68.6,40.7],[66.7,41.2],[66.1,43.0],[64.9,43.7],[62.0,43.5],[58.5,45.6],[55.9,45.0],[56.0,41.3],[54.1,42.3],[52.5,41.8],[52.5,42.8],[51.3,43.1],[50.3,44.6],[53.0,45.3],[53.0,46.9],[49.1,46.4],[46.5,48.4],[47.5,50.5],[48.6,49.9],[50.8,51.7],[55.7,50.6],[61.3,50.8],[61.6,51.3],[60.0,52.0],[61.7,53.0],[61.4,54.0],[69.1,55.4],[70.9,55.2],[71.2,54.1],[72.2,54.4],[73.4,53.5],[76.9,54.5],[80.0,50.9],[83.4,51.1],[87.4,49.2]]]},{"n":"Uzbekistan","r":[[[56.0,41.3],[55.9,45.0],[58.5,45.6],[62.0,43.5],[64.9,43.7],[66.1,43.0],[66.7,41.2],[68.6,40.7],[71.0,42.3],[70.4,41.5],[73.1,40.9],[71.8,40.1],[70.6,40.2],[70.7,41.0],[69.3,40.7],[68.5,39.5],[67.7,39.6],[68.4,38.2],[67.8,37.1],[58.6,42.8],[57.1,41.3],[56.0,41.3]]]},{"n":"Papua New Guinea","r":[[[141.0,-2.6],[144.6,-3.9],[147.6,-6.1],[147.2,-7.4],[150.7,-10.6],[147.9,-10.1],[144.7,-7.6],[143.3,-8.2],[143.4,-9.0],[141.0,-9.1],[141.0,-2.6]],[[152.6,-3.7],[152.8,-4.8],[150.7,-2.7],[152.6,-3.7]],[[151.3,-5.8],[149.7,-6.3],[148.3,-5.7],[150.0,-5.0],[150.8,-5.5],[152.1,-4.1],[152.3,-4.9],[151.3,-5.8]]]},{"n":"Indonesia","r":[[[141.0,-2.6],[141.0,-9.1],[140.1,-8.3],[137.6,-8.4],[138.7,-7.3],[137.9,-5.4],[133.7,-3.5],[133.0,-4.1],[132.0,-2.8],[133.7,-2.2],[132.2,-2.2],[130.5,-0.9],[134.0,-0.8],[134.4,-2.8],[135.5,-3.4],[137.4,-1.7],[141.0,-2.6]],[[117.9,4.1],[117.3,3.2],[119.0,0.9],[117.8,0.8],[116.1,-4.0],[110.2,-2.9],[109.0,0.4],[109.7,2.0],[110.5,0.8],[114.6,1.4],[115.9,4.3],[117.9,4.1]],[[129.4,-2.8],[130.8,-3.9],[127.9,-3.4],[129.4,-2.8]],[[127.9,2.2],[128.7,1.1],[128.1,-0.9],[127.4,1.0],[127.9,2.2]],[[122.9,0.9],[125.1,1.6],[124.4,0.4],[121.1,0.4],[120.0,-0.5],[120.9,-1.4],[123.3,-0.6],[121.5,-1.9],[123.2,-5.3],[122.2,-5.3],[122.7,-4.5],[121.7,-4.9],[121.0,-2.6],[120.3,-2.9],[120.4,-5.5],[119.8,-5.7],[118.8,-2.8],[119.8,0.2],[120.9,1.3],[122.9,0.9]],[[120.3,-10.3],[119.0,-9.6],[119.9,-9.4],[120.8,-10.0],[120.3,-10.3]],[[118.3,-8.4],[119.1,-8.7],[116.7,-9.0],[118.3,-8.4]],[[108.5,-6.4],[112.6,-6.9],[115.7,-8.4],[114.6,-8.8],[106.5,-7.4],[105.4,-6.9],[106.1,-5.9],[108.5,-6.4]],[[104.4,-1.1],[106.1,-3.1],[105.8,-5.9],[104.7,-5.9],[101.4,-2.8],[95.3,5.5],[97.5,5.2],[100.6,2.1],[102.5,1.4],[103.8,0.1],[103.4,-0.7],[104.4,-1.1]]]},{"n":"Argentina","r":[[[-68.6,-52.6],[-67.8,-53.9],[-65.0,-54.7],[-68.6,-54.9],[-68.6,-52.6]],[[-57.6,-30.2],[-58.5,-34.4],[-57.2,-35.3],[-56.8,-36.9],[-57.7,-38.2],[-62.3,-38.8],[-62.1,-40.7],[-65.1,-41.1],[-65.0,-42.1],[-63.5,-42.6],[-65.2,-43.5],[-65.6,-45.0],[-67.3,-45.6],[-67.6,-46.3],[-65.6,-47.2],[-69.1,-50.7],[-68.1,-52.3],[-71.9,-52.0],[-73.4,-49.3],[-72.6,-48.9],[-71.2,-44.8],[-71.9,-40.8],[-69.8,-34.2],[-70.5,-31.4],[-69.7,-28.5],[-68.3,-26.9],[-68.4,-24.5],[-67.3,-24.0],[-66.3,-21.8],[-64.4,-22.8],[-64.0,-22.0],[-62.8,-22.0],[-60.8,-23.9],[-57.8,-25.2],[-58.6,-27.1],[-55.7,-27.4],[-54.1,-25.5],[-53.6,-26.9],[-57.6,-30.2]]]},{"n":"Chile","r":[[[-68.6,-52.6],[-68.6,-54.9],[-67.0,-54.9],[-68.1,-55.6],[-71.0,-55.1],[-74.7,-52.8],[-71.1,-54.1],[-70.3,-52.9],[-68.6,-52.6]],[[-69.6,-17.6],[-68.4,-19.4],[-68.8,-20.4],[-67.8,-22.9],[-67.0,-23.0],[-68.4,-24.5],[-68.3,-26.9],[-69.7,-28.5],[-70.5,-31.4],[-69.8,-34.2],[-71.1,-36.7],[-70.8,-38.6],[-72.1,-42.3],[-71.2,-44.8],[-72.6,-48.9],[-73.4,-49.3],[-71.9,-52.0],[-68.6,-52.3],[-70.8,-52.9],[-71.4,-53.9],[-74.9,-52.3],[-75.6,-48.7],[-74.1,-46.9],[-75.6,-46.6],[-74.4,-44.1],[-73.2,-44.5],[-72.7,-42.4],[-73.4,-42.1],[-73.7,-43.4],[-74.3,-43.2],[-73.2,-39.3],[-73.6,-37.2],[-71.4,-32.4],[-71.5,-28.9],[-70.1,-21.4],[-70.4,-18.3],[-69.6,-17.6]]]},{"n":"Dem. Rep. Congo","r":[[[29.3,-4.5],[30.7,-8.3],[28.7,-8.5],[28.4,-11.8],[29.6,-12.2],[29.7,-13.3],[27.2,-11.6],[22.2,-11.1],[21.7,-7.3],[20.1,-6.9],[19.0,-8.0],[17.5,-8.1],[16.3,-5.9],[12.2,-5.8],[12.6,-5.0],[14.6,-5.0],[15.8,-3.9],[17.6,-0.4],[18.5,4.2],[19.5,5.0],[22.4,4.0],[22.8,4.7],[25.7,5.3],[28.4,4.3],[29.7,4.6],[31.2,2.2],[29.9,0.6],[29.3,-4.5]]]},{"n":"Somalia","r":[[[41.6,-1.7],[41.0,2.8],[42.1,4.2],[45.0,5.0],[48.5,8.8],[48.9,11.4],[51.1,12.0],[50.6,9.2],[48.6,5.3],[41.6,-1.7]]]},{"n":"Kenya","r":[[[39.2,-4.7],[33.9,-0.9],[35.0,1.9],[34.0,4.2],[35.3,5.5],[38.1,3.6],[41.9,3.9],[41.0,2.8],[41.6,-1.7],[39.2,-4.7]]]},{"n":"Sudan","r":[[[24.6,8.2],[23.5,9.0],[23.6,10.1],[21.9,12.6],[23.0,15.7],[23.9,15.6],[23.8,19.6],[25,20.0],[25,22],[36.9,22],[37.5,18.6],[38.4,18.0],[36.9,17.0],[36.3,13.6],[34.3,10.6],[34.0,8.7],[32.7,12.2],[31.4,9.8],[30.0,10.3],[28.0,9.4],[25.1,10.3],[23.9,8.6],[24.6,8.2]]]},{"n":"Chad","r":[[[23.8,19.6],[23.9,15.6],[23.0,15.7],[21.9,12.6],[22.9,11.1],[18.0,7.9],[15.3,7.4],[14.0,9.5],[15.5,10.0],[14.6,13.3],[13.5,14.4],[15.2,16.6],[15.9,20.4],[14.9,22.9],[15.9,23.4],[23.8,19.6]]]},{"n":"Haiti","r":[[[-71.7,19.7],[-71.7,18.0],[-74.5,18.3],[-72.3,18.7],[-73.2,19.9],[-71.7,19.7]]]},{"n":"Dominican Rep.","r":[[[-71.7,18.0],[-71.6,19.9],[-68.3,18.6],[-71.7,18.0]]]},{"n":"Russia","r":[[[49.1,46.4],[46.7,44.6],[48.6,41.8],[47.8,41.2],[45.5,42.5],[40.0,43.4],[36.7,45.2],[38.2,46.2],[37.7,46.6],[39.1,47.0],[38.3,47.5],[39.7,47.9],[40.1,49.6],[35.4,50.6],[33.8,52.3],[31.8,52.1],[31.3,53.1],[32.7,53.4],[30.8,54.8],[30.9,55.6],[28.2,56.2],[27.4,58.7],[29.1,60.0],[28.1,60.5],[31.5,62.9],[30.0,63.6],[30.4,64.2],[29.5,64.9],[30.2,65.8],[29.1,66.9],[30.0,67.7],[28.4,68.4],[28.6,69.1],[32.1,69.9],[41.1,67.5],[41.1,66.8],[38.4,66.0],[33.2,66.6],[34.8,65.9],[34.9,64.4],[37.0,63.8],[36.5,64.8],[37.2,65.1],[39.6,64.5],[40.4,64.8],[39.8,65.5],[42.1,66.5],[43.9,66.1],[44.5,66.8],[43.5,68.6],[46.2,68.2],[46.8,67.7],[45.6,67.6],[45.6,67.0],[46.3,66.7],[53.7,68.9],[54.5,68.8],[53.5,68.2],[58.8,68.9],[59.9,68.3],[61.1,68.9],[60.0,69.5],[60.5,69.8],[68.5,68.1],[69.2,68.6],[66.9,69.5],[66.7,71.0],[69.2,72.8],[72.6,72.8],[71.8,71.4],[72.8,70.4],[72.6,69.0],[73.7,68.4],[71.3,66.3],[72.4,66.2],[75.1,67.8],[74.5,68.3],[74.9,69.0],[73.6,69.6],[74.4,70.6],[73.1,71.4],[74.9,72.1],[74.7,72.8],[75.7,72.3],[75.3,71.3],[76.4,71.2],[75.9,71.9],[77.6,72.3],[81.5,71.8],[80.5,73.6],[86.8,73.9],[86.0,74.5],[87.2,75.1],[100.8,76.4],[104.4,77.7],[107.2,76.5],[111.1,76.7],[114.1,75.8],[109.4,74.2],[119.0,73.1],[127.0,73.6],[128.6,73.0],[129.1,72.4],[128.5,72.0],[129.7,71.2],[131.3,70.8],[132.3,71.8],[139.9,71.5],[139.1,72.4],[140.5,72.8],[149.5,72.2],[153.0,70.8],[159.0,70.9],[159.7,69.7],[160.9,69.4],[167.8,69.6],[169.6,68.7],[170.8,69.0],[170.0,69.7],[170.5,70.1],[180,69.0],[180,65.0],[177.4,64.6],[179.4,63.0],[179.2,62.3],[173.7,61.7],[170.3,59.9],[168.9,60.6],[163.5,59.9],[162.0,58.2],[163.2,57.6],[163.1,56.2],[162.1,56.1],[162.1,54.9],[160.4,54.3],[160.0,53.2],[158.5,53.0],[156.8,51.0],[155.4,55.4],[155.9,56.8],[163.7,61.1],[164.5,62.6],[160.1,60.5],[159.3,61.8],[156.7,61.4],[154.2,59.8],[155.0,59.1],[151.3,58.8],[151.3,59.5],[149.8,59.7],[142.2,59.0],[135.1,54.7],[138.2,53.8],[139.9,54.2],[141.3,53.1],[140.1,48.4],[134.9,43.4],[133.5,42.8],[132.3,43.3],[130.8,42.2],[131.0,45.0],[133.1,45.1],[135.0,48.5],[131.0,47.8],[130.6,48.7],[127.7,49.8],[125.9,52.8],[123.6,53.5],[120.2,52.8],[120.7,52.0],[117.9,49.5],[114.4,50.2],[110.7,49.1],[108.5,49.3],[106.9,50.3],[103.7,50.1],[102.3,50.5],[102.1,51.3],[98.9,52.0],[97.3,49.7],[92.2,50.8],[87.4,49.2],[83.4,51.1],[80.0,50.9],[76.9,54.5],[73.4,53.5],[72.2,54.4],[71.2,54.1],[70.9,55.2],[69.1,55.4],[61.4,54.0],[61.7,53.0],[60.0,52.0],[61.6,51.3],[61.3,50.8],[55.7,50.6],[50.8,51.7],[48.6,49.9],[47.5,50.5],[46.5,48.4],[49.1,46.4]],[[93.8,81.0],[95.9,81.3],[100.2,79.8],[99.9,78.9],[95.0,79.0],[91.2,80.3],[93.8,81.0]],[[102.8,79.3],[105.1,78.3],[99.4,77.9],[102.8,79.3]],[[138.8,76.1],[145.1,75.6],[144.3,74.8],[139.0,74.6],[137.0,75.3],[138.8,76.1]],[[148.2,75.3],[150.7,75.1],[148.0,74.8],[146.1,75.2],[148.2,75.3]],[[139.9,73.4],[142.1,73.9],[143.6,73.2],[139.9,73.4]],[[44.8,80.6],[51.5,80.7],[47.6,80.0],[44.8,80.6]],[[22.7,54.3],[19.7,54.4],[21.3,55.2],[22.8,54.9],[22.7,54.3]],[[53.5,73.7],[55.9,74.6],[55.6,75.1],[61.2,76.3],[68.9,76.5],[58.5,74.3],[55.4,72.4],[55.6,71.5],[57.5,70.7],[51.6,71.5],[52.4,72.8],[54.4,73.6],[53.5,73.7]],[[142.9,53.7],[144.7,49.0],[143.2,49.3],[142.6,47.9],[143.5,46.1],[142.7,46.7],[142.1,46.0],[141.7,53.3],[142.7,54.4],[142.9,53.7]],[[-174.9,67.2],[-174.3,66.3],[-174.6,67.1],[-169.9,66.0],[-172.5,65.4],[-173.0,64.3],[-178.4,65.4],[-178.7,66.1],[-179.9,65.9],[-179.4,65.4],[-180,65.0],[-180,69.0],[-174.9,67.2]],[[-178.7,70.9],[-180,70.8],[-180,71.5],[-177.6,71.3],[-178.7,70.9]],[[33.4,46.0],[36.5,45.5],[33.9,44.4],[32.5,45.3],[33.4,46.0]]]},{"n":"Falkland Is.","r":[[[-61.2,-51.9],[-60,-51.2],[-57.8,-51.5],[-59.4,-52.2],[-61.2,-51.9]]]},{"n":"Norway","r":[[[15.1,79.7],[17.0,80.1],[21.5,79.0],[19.0,78.6],[17.1,76.8],[15.9,76.8],[10.4,79.7],[15.1,79.7]],[[31.1,69.6],[28.6,69.1],[29.0,69.8],[27.7,70.2],[24.7,68.6],[21.2,69.4],[19.9,68.4],[18.0,68.6],[13.6,64.8],[13.6,64.0],[12.6,64.1],[11.9,63.1],[12.3,60.1],[11.0,58.9],[10.4,59.5],[8.4,58.3],[5.7,58.6],[5.0,62.0],[10.5,64.5],[16.4,68.6],[24.5,71.0],[28.2,71.2],[31.3,70.5],[30.0,70.2],[31.1,69.6]],[[27.4,80.1],[23.0,79.4],[17.4,80.3],[22.9,80.7],[27.4,80.1]],[[24.7,77.9],[20.7,77.7],[21.4,77.9],[20.8,78.3],[22.9,78.5],[24.7,77.9]]]},{"n":"Greenland","r":[[[-46.8,82.6],[-38.6,83.5],[-27.1,83.5],[-20.8,82.7],[-31.4,82.0],[-22.9,82.1],[-22.1,81.7],[-23.2,81.2],[-15.8,81.9],[-12.2,81.3],[-20.0,80.2],[-17.7,80.1],[-19.7,78.8],[-19.7,77.6],[-18.5,77.0],[-21.7,76.6],[-19.8,76.1],[-19.6,75.2],[-20.7,75.2],[-19.4,74.3],[-23.6,73.3],[-22.3,72.2],[-24.8,72.3],[-22.1,71.5],[-21.8,70.7],[-23.5,70.5],[-25.5,71.4],[-25.2,70.8],[-26.4,70.2],[-22.3,70.1],[-39.8,65.5],[-41.2,63.5],[-42.8,62.7],[-42.4,61.9],[-43.4,60.1],[-44.8,60.0],[-48.3,60.9],[-51.6,63.6],[-54.0,67.2],[-53.0,68.4],[-51.5,68.7],[-50.9,69.9],[-54.7,69.6],[-54.4,70.8],[-51.4,70.6],[-55.8,71.7],[-54.7,72.6],[-57.3,74.7],[-61.3,76.1],[-68.5,76.1],[-71.4,77.0],[-66.8,77.4],[-73.3,78.0],[-65.7,79.4],[-68.0,80.1],[-62.2,81.3],[-62.7,81.8],[-50.4,82.4],[-44.5,81.7],[-46.8,82.6]]]},{"n":"Fr. S. Antarctic Lands","r":[[[68.9,-48.6],[70.6,-49.3],[68.7,-49.8],[68.9,-48.6]]]},{"n":"Timor-Leste","r":[[[125.0,-8.9],[127.3,-8.4],[125.1,-9.4],[125.0,-8.9]]]},{"n":"South Africa","r":[[[16.3,-28.6],[19.9,-28.5],[19.9,-24.8],[20.9,-26.8],[21.6,-26.7],[23.3,-25.3],[25.7,-25.5],[29.4,-22.1],[31.2,-22.3],[31.9,-24.4],[31.8,-25.8],[31.0,-25.7],[30.7,-26.7],[31.3,-27.3],[32.8,-26.7],[32.2,-28.8],[28.2,-32.8],[20.1,-34.8],[18.2,-33.9],[18.2,-31.7],[16.3,-28.6]]]},{"n":"Lesotho","r":[[[29.0,-29.0],[28.1,-30.5],[27.0,-29.9],[28.5,-28.6],[29.0,-29.0]]]},{"n":"Mexico","r":[[[-117.1,32.5],[-114.7,32.7],[-111.0,31.3],[-106.5,31.8],[-103.9,29.3],[-101.7,29.8],[-99.0,26.4],[-97.1,25.9],[-97.9,22.4],[-95.9,18.8],[-94.4,18.1],[-92.0,18.7],[-90.8,19.3],[-90.3,21.0],[-87.1,21.5],[-87.8,18.3],[-91.0,17.8],[-91.5,17.3],[-90.5,16.1],[-91.7,16.1],[-92.2,14.5],[-94.7,16.2],[-96.6,15.7],[-103.5,18.3],[-105.5,19.9],[-106.0,22.8],[-111.8,28.5],[-113.1,31.2],[-114.8,31.8],[-114.7,30.2],[-109.4,23.4],[-110.0,22.8],[-112.2,24.7],[-112.3,26.0],[-115.1,27.7],[-114.2,28.6],[-117.1,32.5]]]},{"n":"Uruguay","r":[[[-57.6,-30.2],[-53.8,-32.0],[-53.2,-32.7],[-53.8,-34.4],[-56.2,-34.9],[-58.4,-33.9],[-57.6,-30.2]]]},{"n":"Brazil","r":[[[-53.4,-33.8],[-53.8,-32.0],[-57.6,-30.2],[-53.6,-26.9],[-53.6,-26.1],[-54.6,-25.7],[-54.3,-24.0],[-55.4,-24.0],[-55.8,-22.4],[-57.9,-22.1],[-57.5,-18.2],[-58.2,-16.3],[-60.2,-16.3],[-60.5,-13.8],[-65.4,-11.6],[-65.3,-9.8],[-70.5,-11.0],[-70.5,-9.5],[-72.2,-10.1],[-74.0,-7.5],[-72.9,-5.3],[-69.9,-4.3],[-69.4,-1.1],[-70.0,0.5],[-69.2,1.0],[-69.8,1.7],[-67.5,2.0],[-67.1,1.1],[-65.5,0.8],[-63.4,2.2],[-64.3,2.5],[-64.8,4.1],[-63.1,3.8],[-60.7,5.2],[-59.5,4.0],[-60.0,2.8],[-59.0,1.3],[-56.0,1.8],[-56.0,2.5],[-52.9,2.1],[-51.3,4.2],[-50.0,1.7],[-50.4,-0.1],[-48.6,-0.2],[-48.6,-1.2],[-47.8,-0.6],[-44.9,-1.6],[-44.6,-2.7],[-40.0,-2.9],[-35.6,-5.1],[-34.7,-7.3],[-35.1,-9.0],[-39.0,-13.8],[-39.3,-17.9],[-40.9,-21.9],[-42.0,-23.0],[-47.6,-24.9],[-48.5,-25.9],[-48.9,-28.7],[-53.4,-33.8]]]},{"n":"Bolivia","r":[[[-69.5,-11.0],[-65.3,-9.8],[-65.4,-11.6],[-60.5,-13.8],[-60.2,-16.3],[-58.2,-16.3],[-57.5,-18.2],[-57.9,-20.0],[-61.8,-19.6],[-62.7,-22.2],[-64.0,-22.0],[-64.4,-22.8],[-66.3,-21.8],[-67.8,-22.9],[-68.8,-20.4],[-68.4,-19.4],[-69.6,-17.6],[-68.7,-12.6],[-69.5,-11.0]]]},{"n":"Peru","r":[[[-69.9,-4.3],[-72.9,-5.3],[-74.0,-7.5],[-72.2,-10.1],[-70.5,-9.5],[-70.5,-11.0],[-69.5,-11.0],[-68.7,-12.6],[-69.0,-16.5],[-70.4,-18.3],[-76.0,-14.6],[-81.4,-4.7],[-80.3,-3.4],[-80.4,-4.4],[-79.2,-5.0],[-77.8,-3.0],[-75.5,-1.6],[-75.1,-0.1],[-73.1,-2.3],[-70.0,-2.7],[-70.7,-3.7],[-69.9,-4.3]]]},{"n":"Colombia","r":[[[-66.9,1.3],[-67.5,2.0],[-69.8,1.7],[-69.2,1.0],[-70.0,0.5],[-69.4,-1.1],[-69.9,-4.3],[-70.7,-3.7],[-70.0,-2.7],[-73.1,-2.3],[-74.4,-0.5],[-78.9,1.4],[-77.1,3.8],[-77.9,7.2],[-77.4,8.7],[-75.7,9.4],[-74.9,11.1],[-71.4,12.4],[-73.3,9.2],[-72.0,7.0],[-67.3,6.1],[-67.8,2.8],[-66.9,1.3]]]},{"n":"Panama","r":[[[-77.4,8.7],[-77.9,7.2],[-79.1,9.0],[-80.4,8.3],[-80.4,7.3],[-83.0,8.2],[-82.5,9.6],[-81.4,8.8],[-79.0,9.6],[-77.4,8.7]]]},{"n":"Costa Rica","r":[[[-82.5,9.6],[-83.0,8.2],[-85.0,10.1],[-85.7,9.9],[-85.9,10.9],[-83.7,10.9],[-82.5,9.6]]]},{"n":"Nicaragua","r":[[[-83.7,10.9],[-85.7,11.1],[-87.6,13.1],[-84.9,14.8],[-83.1,15.0],[-83.7,10.9]]]},{"n":"Honduras","r":[[[-83.1,15.0],[-84.9,14.8],[-87.0,13.0],[-89.4,14.4],[-87.9,15.9],[-85.0,16.0],[-83.1,15.0]]]},{"n":"El Salvador","r":[[[-89.4,14.4],[-87.7,13.8],[-87.9,13.1],[-90.1,13.7],[-89.4,14.4]]]},{"n":"Guatemala","r":[[[-92.2,14.5],[-91.7,16.1],[-90.4,16.4],[-91.5,17.3],[-89.1,17.8],[-89.2,15.9],[-88.2,15.7],[-89.5,14.2],[-90.1,13.7],[-92.2,14.5]]]},{"n":"Belize","r":[[[-89.1,17.8],[-88.1,18.3],[-88.9,15.9],[-89.1,17.8]]]},{"n":"Venezuela","r":[[[-60.7,5.2],[-63.1,3.8],[-64.8,4.1],[-64.3,2.5],[-63.4,2.2],[-66.3,0.7],[-67.8,2.8],[-67.3,6.1],[-72.0,7.0],[-73.3,9.2],[-72.9,10.5],[-71.3,11.8],[-72.1,9.9],[-71.3,9.1],[-71.4,11.0],[-69.9,12.2],[-68.2,10.6],[-64.9,10.1],[-61.9,10.7],[-62.7,10.4],[-62.4,9.9],[-59.8,8.4],[-61.4,6.0],[-60.7,5.2]]]},{"n":"Guyana","r":[[[-56.5,1.9],[-58.5,1.3],[-59.6,1.8],[-59.5,4.0],[-61.4,6.0],[-59.8,8.4],[-57.1,6.0],[-58.0,4.1],[-56.5,1.9]]]},{"n":"Suriname","r":[[[-54.5,2.3],[-56.5,1.9],[-57.6,3.3],[-57.9,4.8],[-57.1,6.0],[-54.0,5.8],[-54.5,2.3]]]},{"n":"France","r":[[[-51.7,4.2],[-52.9,2.1],[-54.5,2.3],[-54.0,5.8],[-51.7,4.2]],[[6.2,49.5],[8.1,49.0],[7.5,47.6],[6.0,46.7],[7.4,43.7],[1.8,42.3],[-1.5,43.0],[-1.2,46.0],[-4.6,48.7],[-1.6,48.6],[-1.9,49.8],[-1.0,49.3],[2.5,51.1],[6.2,49.5]],[[8.7,42.6],[9.4,43.0],[9.2,41.4],[8.7,42.6]]]},{"n":"Ecuador","r":[[[-75.4,-0.2],[-75.5,-1.6],[-77.8,-3.0],[-78.6,-4.5],[-79.2,-5.0],[-80.4,-4.4],[-79.8,-2.7],[-81.0,-2.2],[-80.1,0.8],[-78.9,1.4],[-75.4,-0.2]]]},{"n":"Jamaica","r":[[[-77.6,18.5],[-76.2,17.9],[-77.8,17.9],[-78.3,18.2],[-77.6,18.5]]]},{"n":"Cuba","r":[[[-82.3,23.2],[-78.3,22.5],[-74.2,20.3],[-77.8,19.9],[-77.1,20.4],[-78.7,21.6],[-81.8,22.6],[-85.0,21.9],[-82.3,23.2]]]},{"n":"Zimbabwe","r":[[[31.2,-22.3],[28.0,-21.5],[25.3,-17.7],[27.0,-17.9],[29.5,-15.6],[32.8,-16.7],[32.7,-20.3],[31.2,-22.3]]]},{"n":"Botswana","r":[[[29.4,-22.1],[25.7,-25.5],[23.3,-25.3],[21.6,-26.7],[20.9,-26.8],[19.9,-24.8],[19.9,-21.8],[20.9,-21.8],[20.9,-18.3],[25.3,-17.7],[28.0,-21.5],[29.4,-22.1]]]},{"n":"Namibia","r":[[[19.9,-24.8],[19.9,-28.5],[16.3,-28.6],[15.2,-27.1],[14.3,-22.1],[11.7,-17.3],[25.1,-17.6],[20.9,-18.3],[20.9,-21.8],[19.9,-21.8],[19.9,-24.8]]]},{"n":"Senegal","r":[[[-16.7,13.6],[-17.6,14.7],[-16.1,16.5],[-14.6,16.6],[-12.2,14.6],[-11.5,12.4],[-16.7,12.4],[-16.8,13.2],[-13.8,13.5],[-16.7,13.6]]]},{"n":"Mali","r":[[[-11.5,12.4],[-12.2,14.6],[-11.7,15.4],[-5.5,15.5],[-6.5,25.0],[-4.9,25.0],[3.2,19.1],[4.3,19.2],[3.6,15.6],[-1.1,15.0],[-4.0,13.5],[-5.8,10.2],[-8.0,10.2],[-9.1,12.3],[-10.2,11.8],[-11.5,12.4]]]},{"n":"Mauritania","r":[[[-17.1,21.0],[-12.9,21.3],[-12.9,23.3],[-11.9,23.4],[-12.0,25.9],[-8.7,25.9],[-8.7,27.4],[-4.9,25.0],[-6.5,25.0],[-5.5,15.5],[-11.7,15.4],[-12.2,14.6],[-14.6,16.6],[-16.5,16.1],[-16.3,20.1],[-17.1,21.0]]]},{"n":"Benin","r":[[[2.7,6.3],[1.9,6.1],[1.7,9.1],[0.8,10.5],[2.5,12.2],[3.6,11.7],[3.8,10.7],[2.7,8.5],[2.7,6.3]]]},{"n":"Niger","r":[[[14.9,22.9],[15.9,20.4],[15.2,16.6],[13.5,14.4],[14.6,13.3],[14.2,12.5],[13.3,13.6],[9.0,12.8],[5.4,13.9],[4.1,13.5],[3.6,11.7],[1.0,12.9],[0.4,14.9],[3.6,15.6],[4.3,19.2],[12.0,23.5],[14.1,22.5],[14.9,22.9]]]},{"n":"Nigeria","r":[[[2.7,6.3],[4.4,13.7],[9.0,12.8],[13.3,13.6],[14.6,12.1],[11.7,7.0],[9.2,6.4],[8.5,4.8],[5.9,4.3],[4.3,6.3],[2.7,6.3]]]},{"n":"Cameroon","r":[[[14.5,12.9],[15.5,10.0],[14.0,9.5],[15.4,7.7],[14.5,4.7],[15.9,3.0],[15.9,1.7],[9.6,2.3],[9.8,3.1],[8.5,4.5],[9.2,6.4],[11.7,7.0],[14.5,12.9]]]},{"n":"Togo","r":[[[0.9,11.0],[1.9,6.1],[1.1,5.9],[-0.0,10.7],[0.9,11.0]]]},{"n":"Ghana","r":[[[0.0,11.0],[1.1,5.9],[-2.9,5.0],[-2.9,11.0],[0.0,11.0]]]},{"n":"C\u00f4te d'Ivoire","r":[[[-8.0,10.2],[-6.2,10.5],[-2.8,9.6],[-2.9,5.0],[-7.7,4.4],[-7.6,5.7],[-8.6,6.5],[-8.0,10.2]]]},{"n":"Guinea","r":[[[-13.7,12.6],[-10.2,11.8],[-9.1,12.3],[-8.0,10.2],[-8.3,7.7],[-9.2,7.3],[-9.8,8.5],[-10.5,8.3],[-11.1,10.0],[-13.2,8.9],[-15.1,11.0],[-13.7,11.8],[-13.7,12.6]]]},{"n":"Guinea-Bissau","r":[[[-16.7,12.4],[-13.7,12.6],[-13.7,11.8],[-15.1,11.0],[-16.7,12.4]]]},{"n":"Liberia","r":[[[-8.4,7.7],[-7.7,4.4],[-11.4,6.8],[-10.2,8.4],[-9.2,7.3],[-8.4,7.7]]]},{"n":"Sierra Leone","r":[[[-13.2,8.9],[-11.1,10.0],[-10.2,8.4],[-11.4,6.8],[-13.2,8.9]]]},{"n":"Burkina Faso","r":[[[-5.4,10.4],[-4.3,13.2],[-1.1,15.0],[0.4,14.9],[1.0,12.9],[2.2,12.6],[0.9,11.0],[-2.9,11.0],[-2.8,9.6],[-5.4,10.4]]]},{"n":"Central African Rep.","r":[[[27.4,5.2],[24.4,5.1],[22.4,4.0],[19.5,5.0],[18.5,3.5],[17.1,3.7],[16.0,2.3],[14.5,4.7],[14.5,6.2],[15.3,7.4],[18.0,7.9],[22.9,11.1],[23.5,9.0],[27.4,5.2]]]},{"n":"Congo","r":[[[18.5,3.5],[17.5,-0.7],[16.4,-1.7],[15.8,-3.9],[14.6,-5.0],[12.6,-4.4],[11.9,-5.0],[11.1,-4.0],[11.9,-3.4],[11.5,-2.8],[12.6,-1.9],[14.0,-2.5],[14.3,-2.0],[14.3,1.2],[13.3,1.3],[13.1,2.3],[15.9,1.7],[17.1,3.7],[18.5,3.5]]]},{"n":"Gabon","r":[[[11.3,2.3],[13.1,2.3],[13.3,1.3],[14.3,1.2],[13.8,0.0],[14.4,-1.3],[14.0,-2.5],[12.6,-1.9],[11.8,-2.5],[11.1,-4.0],[8.8,-0.8],[9.5,1.0],[11.3,1.1],[11.3,2.3]]]},{"n":"Eq. Guinea","r":[[[9.6,2.3],[11.3,2.3],[11.3,1.1],[9.5,1.0],[9.6,2.3]]]},{"n":"Zambia","r":[[[30.7,-8.3],[33.2,-9.7],[33.2,-14.0],[30.2,-14.8],[30.3,-15.5],[27.0,-17.9],[23.2,-17.5],[21.9,-16.1],[21.9,-12.9],[24.0,-12.9],[23.9,-10.9],[27.2,-11.6],[29.7,-13.3],[29.6,-12.2],[28.4,-11.8],[28.4,-9.2],[28.7,-8.5],[30.7,-8.3]]]},{"n":"Malawi","r":[[[32.8,-9.2],[34.3,-10.2],[34.6,-13.6],[35.7,-14.6],[35.0,-16.8],[34.5,-14.6],[32.7,-13.7],[33.5,-10.5],[32.8,-9.2]]]},{"n":"Mozambique","r":[[[34.6,-11.5],[37.5,-11.6],[40.3,-10.3],[40.8,-14.7],[39.5,-16.7],[34.8,-19.8],[35.5,-24.1],[32.1,-26.7],[31.2,-22.3],[32.7,-20.3],[32.8,-16.7],[30.3,-15.9],[30.2,-14.8],[33.2,-14.0],[34.5,-14.6],[35.0,-16.8],[35.8,-15.9],[35.7,-14.6],[34.6,-13.6],[34.6,-11.5]]]},{"n":"eSwatini","r":[[[32.1,-26.7],[31.3,-27.3],[31.0,-25.7],[32.1,-26.7]]]},{"n":"Angola","r":[[[13.0,-4.8],[12.2,-5.8],[11.9,-5.0],[13.0,-4.8]],[[12.3,-6.1],[16.3,-5.9],[17.5,-8.1],[19.0,-8.0],[20.1,-6.9],[21.7,-7.3],[22.2,-11.1],[24.0,-11.2],[24.0,-12.9],[21.9,-12.9],[21.9,-16.1],[23.2,-17.5],[11.7,-17.3],[13.7,-11.3],[12.3,-6.1]]]},{"n":"Burundi","r":[[[30.5,-2.4],[30.8,-3.4],[29.3,-4.5],[29.0,-2.8],[30.5,-2.4]]]},{"n":"Israel","r":[[[35.7,32.7],[34.9,29.5],[34.3,31.2],[35.1,33.1],[35.8,33.3],[35.7,32.7]]]},{"n":"Lebanon","r":[[[35.8,33.3],[35.1,33.1],[36.4,34.6],[35.8,33.3]]]},{"n":"Madagascar","r":[[[49.5,-12.5],[50.4,-15.7],[49.7,-15.7],[47.1,-24.9],[45.4,-25.6],[44.0,-25.0],[43.3,-22.8],[44.5,-19.4],[44.0,-17.4],[44.4,-16.2],[46.3,-15.8],[49.2,-12.0],[49.5,-12.5]]]},{"n":"Tunisia","r":[[[9.5,30.3],[7.5,34.1],[8.4,36.9],[9.5,37.3],[11.1,36.9],[10.1,34.3],[11.5,33.1],[9.5,30.3]]]},{"n":"Algeria","r":[[[-8.7,27.4],[-8.7,28.8],[-1.3,32.3],[-2.2,35.2],[1.5,36.6],[8.4,36.9],[7.5,34.1],[9.1,32.1],[9.9,29.0],[9.3,26.1],[10.3,24.4],[12.0,23.5],[5.7,19.6],[3.2,19.1],[-8.7,27.4]]]},{"n":"Jordan","r":[[[35.5,32.4],[38.8,33.4],[39.2,32.2],[37.0,31.5],[38.0,30.5],[36.1,29.2],[34.9,29.5],[35.5,32.4]]]},{"n":"United Arab Emirates","r":[[[51.6,24.2],[54.0,24.1],[56.3,25.7],[55.0,22.5],[52.0,23.0],[51.6,24.2]]]},{"n":"Qatar","r":[[[50.8,24.8],[51.3,26.1],[51.4,24.6],[50.8,24.8]]]},{"n":"Kuwait","r":[[[48.0,30.0],[48.4,28.6],[46.6,29.1],[48.0,30.0]]]},{"n":"Iraq","r":[[[39.2,32.2],[38.8,33.4],[41.0,34.4],[41.3,36.4],[42.8,37.4],[44.8,37.2],[46.1,35.7],[45.4,34.0],[47.3,32.5],[48.6,29.9],[44.7,29.2],[39.2,32.2]]]},{"n":"Oman","r":[[[55.2,22.7],[56.4,24.9],[59.8,22.3],[57.8,20.2],[57.7,18.9],[53.1,16.7],[52.0,19.0],[55.0,20.0],[55.7,22.0],[55.2,22.7]]]},{"n":"Cambodia","r":[[[102.6,12.2],[102.3,13.4],[103.0,14.2],[107.4,14.2],[107.5,12.3],[105.8,11.6],[106.2,11.0],[103.5,10.6],[102.6,12.2]]]},{"n":"Thailand","r":[[[105.2,14.3],[103.0,14.2],[102.3,13.4],[102.6,12.2],[100.1,13.4],[99.2,9.2],[99.9,9.2],[100.5,7.4],[102.1,6.2],[101.2,5.7],[98.5,8.4],[98.3,7.8],[99.6,11.9],[98.2,15.1],[98.9,16.2],[97.4,18.4],[98.3,19.7],[100.1,20.4],[101.3,19.5],[101.1,17.5],[103.2,18.3],[104.7,17.4],[105.6,15.6],[105.2,14.3]]]},{"n":"Laos","r":[[[107.4,14.2],[105.2,14.3],[105.6,15.6],[104.0,18.2],[101.1,17.5],[101.3,19.5],[100.1,20.4],[101.8,21.2],[101.7,22.3],[103.2,20.8],[104.4,20.8],[104.8,19.9],[103.9,19.3],[107.3,15.9],[107.4,14.2]]]},{"n":"Myanmar","r":[[[100.1,20.4],[98.3,19.7],[97.4,18.4],[98.9,16.2],[98.2,15.1],[99.6,11.9],[98.6,9.9],[98.5,13.1],[97.2,16.9],[95.4,15.7],[94.2,16.0],[94.3,18.2],[92.3,21.5],[95.1,26.6],[97.1,27.1],[97.9,28.3],[98.7,27.5],[98.7,25.9],[97.6,23.9],[98.7,24.1],[99.2,22.1],[101.2,21.8],[100.1,20.4]]]},{"n":"Vietnam","r":[[[104.3,10.5],[106.2,11.0],[105.8,11.6],[107.5,12.3],[107.6,13.5],[107.3,15.9],[103.9,19.3],[104.8,19.9],[104.4,20.8],[103.2,20.8],[102.2,22.5],[105.3,23.4],[108.1,21.6],[105.7,19.1],[108.9,15.3],[109.2,11.7],[105.2,8.6],[104.3,10.5]]]},{"n":"North Korea","r":[[[130.6,42.4],[129.7,40.9],[127.5,39.8],[128.2,38.4],[126.2,37.7],[124.7,38.1],[125.4,39.4],[124.3,39.9],[125.1,40.6],[126.9,41.8],[128.2,41.5],[130.0,43.0],[130.6,42.4]]]},{"n":"South Korea","r":[[[126.2,37.7],[128.3,38.6],[129.5,35.6],[126.5,34.4],[126.1,36.7],[126.9,36.9],[126.2,37.7]]]},{"n":"Mongolia","r":[[[87.8,49.3],[92.2,50.8],[97.3,49.7],[98.9,52.0],[102.1,51.3],[102.3,50.5],[103.7,50.1],[106.9,50.3],[108.5,49.3],[116.7,49.9],[115.7,47.7],[118.1,48.1],[119.8,47.0],[117.4,46.7],[113.5,44.8],[111.9,45.1],[111.3,44.5],[111.8,43.7],[110.4,42.9],[105.0,41.6],[100.8,42.7],[96.3,42.7],[95.3,44.2],[90.9,45.3],[91.0,46.9],[87.8,49.3]]]},{"n":"India","r":[[[97.3,28.3],[97.1,27.1],[95.1,26.6],[92.7,22.0],[92.1,23.6],[91.7,23.0],[91.2,23.5],[92.4,25.0],[89.9,25.3],[88.6,26.4],[88.2,25.8],[88.9,25.2],[88.1,24.5],[88.9,21.7],[87.0,21.5],[87.0,20.7],[82.2,16.6],[80.3,15.9],[79.9,10.4],[77.5,8.0],[73.5,16.0],[72.6,21.4],[70.5,20.9],[68.2,23.7],[68.8,24.4],[71.0,24.4],[69.5,26.9],[70.6,28.0],[71.8,27.9],[75.3,32.3],[73.7,34.3],[76.9,34.7],[77.8,35.5],[79.2,33.0],[78.5,32.6],[78.7,31.5],[81.1,30.2],[80.1,28.8],[83.3,27.4],[88.1,26.4],[88.7,28.1],[89.7,26.7],[92.0,26.8],[91.7,27.8],[94.6,29.3],[96.1,29.5],[96.2,28.4],[97.3,28.3]]]},{"n":"Bangladesh","r":[[[92.7,22.0],[92.4,20.7],[91.4,22.8],[90.5,22.8],[90.3,21.8],[89.0,22.1],[88.1,24.5],[88.9,25.2],[88.2,25.8],[88.6,26.4],[89.9,25.3],[92.4,25.0],[91.2,23.5],[91.7,23.0],[92.1,23.6],[92.7,22.0]]]},{"n":"Bhutan","r":[[[91.7,27.8],[92.0,26.8],[88.8,27.1],[90.0,28.3],[91.7,27.8]]]},{"n":"Nepal","r":[[[88.1,27.9],[88.1,26.4],[87.2,26.4],[80.1,28.8],[81.5,30.4],[84.2,28.8],[88.1,27.9]]]},{"n":"Pakistan","r":[[[77.8,35.5],[76.9,34.7],[73.7,34.3],[75.3,32.3],[71.8,27.9],[70.6,28.0],[69.5,26.9],[71.0,24.4],[68.8,24.4],[68.2,23.7],[66.4,25.4],[61.5,25.1],[61.9,26.2],[63.3,26.8],[60.9,29.8],[64.1,29.3],[66.3,29.9],[66.9,31.3],[69.3,31.9],[70.3,33.4],[69.9,34.0],[71.2,34.3],[71.8,36.5],[75.2,37.1],[77.8,35.5]]]},{"n":"Afghanistan","r":[[[66.5,37.4],[69.2,37.2],[70.8,38.5],[71.8,36.7],[73.3,37.5],[75.2,37.1],[71.3,36.1],[71.2,34.3],[69.9,34.0],[70.3,33.4],[69.3,31.9],[66.9,31.3],[66.3,29.9],[64.1,29.3],[60.9,29.8],[61.8,30.7],[60.5,33.0],[61.2,35.7],[63.0,35.4],[65.7,37.7],[66.5,37.4]]]},{"n":"Tajikistan","r":[[[67.8,37.1],[68.4,38.2],[67.7,39.6],[70.7,41.0],[71.0,40.2],[69.6,40.1],[69.5,39.5],[73.7,39.4],[73.9,38.5],[74.9,38.4],[75.0,37.4],[71.8,36.7],[70.8,38.5],[70.1,37.6],[67.8,37.1]]]},{"n":"Kyrgyzstan","r":[[[71.0,42.3],[73.5,42.5],[74.2,43.3],[80.3,42.3],[73.7,39.4],[71.8,39.3],[69.5,39.5],[69.6,40.1],[73.1,40.9],[70.4,41.5],[71.0,42.3]]]},{"n":"Turkmenistan","r":[[[52.5,41.8],[54.1,42.3],[55.5,41.3],[57.1,41.3],[58.6,42.8],[66.5,37.4],[65.7,37.7],[62.2,35.3],[61.1,36.5],[57.3,38.0],[53.9,37.2],[53.9,39.0],[52.7,40.0],[52.9,40.9],[54.7,41.0],[53.7,42.1],[52.8,41.1],[52.5,41.8]]]},{"n":"Iran","r":[[[48.6,29.9],[47.3,32.5],[45.4,34.0],[46.1,35.7],[44.2,38.0],[44.1,39.4],[44.8,39.7],[46.1,38.7],[48.1,39.6],[49.2,37.6],[52.3,36.7],[57.3,38.0],[61.1,36.5],[60.5,33.0],[61.8,30.7],[60.9,29.8],[63.3,26.8],[61.9,26.2],[61.5,25.1],[57.4,25.7],[57.0,27.0],[53.5,26.8],[51.5,27.9],[50.1,30.1],[48.6,29.9]]]},{"n":"Syria","r":[[[35.7,32.7],[36.6,34.2],[35.9,35.4],[36.7,36.8],[42.3,37.2],[41.3,36.4],[41.0,34.4],[36.8,32.3],[35.7,32.7]]]},{"n":"Armenia","r":[[[46.5,38.8],[43.7,40.3],[43.6,41.1],[45.6,40.8],[46.5,38.8]]]},{"n":"Sweden","r":[[[11.0,58.9],[12.6,61.3],[11.9,63.1],[12.6,64.1],[13.6,64.0],[16.8,68.0],[20.6,69.1],[23.5,67.9],[23.9,66.0],[22.2,65.7],[21.4,64.4],[17.8,62.7],[17.1,61.3],[18.8,60.1],[16.8,58.7],[15.9,56.1],[12.9,55.4],[11.0,58.9]]]},{"n":"Belarus","r":[[[28.2,56.2],[30.9,55.6],[30.8,54.8],[32.7,53.4],[31.3,53.1],[31.8,52.1],[30.6,51.3],[23.5,51.6],[23.5,53.9],[25.5,54.3],[28.2,56.2]]]},{"n":"Ukraine","r":[[[31.8,52.1],[33.8,52.3],[35.4,50.6],[40.1,49.6],[39.7,47.9],[35.0,46.3],[35.0,45.7],[31.7,46.7],[28.7,45.3],[28.2,45.5],[28.9,46.4],[30.0,46.4],[28.7,48.1],[27.5,48.5],[24.9,47.7],[22.1,48.4],[23.9,50.4],[23.5,51.6],[30.6,51.3],[31.8,52.1]]]},{"n":"Poland","r":[[[23.5,53.9],[23.8,52.7],[23.2,52.5],[24.0,50.7],[22.5,49.5],[22.8,49.0],[16.2,50.4],[14.1,53.0],[14.1,53.8],[17.6,54.9],[23.5,53.9]]]},{"n":"Austria","r":[[[17.0,48.1],[16.0,46.7],[14.6,46.4],[9.5,47.1],[12.9,47.5],[13.6,48.9],[16.5,48.8],[17.0,48.1]]]},{"n":"Hungary","r":[[[22.1,48.4],[22.7,47.9],[21.0,46.3],[18.5,45.8],[16.2,46.9],[17.0,48.1],[22.1,48.4]]]},{"n":"Moldova","r":[[[26.6,48.2],[28.7,48.1],[30.0,46.4],[28.2,45.5],[28.1,46.8],[26.6,48.2]]]},{"n":"Romania","r":[[[28.2,45.5],[29.6,45.3],[28.6,43.7],[24.1,43.7],[22.9,43.8],[20.2,46.1],[23.1,48.1],[26.6,48.2],[28.1,46.8],[28.2,45.5]]]},{"n":"Lithuania","r":[[[26.5,55.6],[25.5,54.3],[23.5,53.9],[21.1,56.0],[24.9,56.4],[26.5,55.6]]]},{"n":"Latvia","r":[[[27.3,57.5],[28.2,56.2],[26.5,55.6],[24.9,56.4],[21.1,56.0],[22.5,57.8],[23.3,57.0],[25.2,58.0],[27.3,57.5]]]},{"n":"Estonia","r":[[[28.0,59.5],[27.3,57.5],[24.3,57.8],[23.3,59.2],[28.0,59.5]]]},{"n":"Germany","r":[[[14.1,53.8],[15.0,51.1],[12.2,50.3],[13.6,48.9],[12.9,47.5],[7.5,47.6],[8.1,49.0],[6.0,50.1],[6.0,51.9],[6.8,52.2],[7.1,53.7],[8.8,54.0],[8.5,55.0],[14.1,53.8]]]},{"n":"Bulgaria","r":[[[22.7,44.2],[28.6,43.7],[28.0,42.0],[23.0,41.3],[22.7,44.2]]]},{"n":"Greece","r":[[[23.0,41.3],[26.6,41.6],[26.1,40.8],[23.7,40.7],[24.4,40.1],[22.6,40.3],[24.0,37.7],[23.1,37.9],[23.2,36.4],[22.5,36.4],[20.2,39.6],[21.0,40.8],[23.0,41.3]]]},{"n":"Turkey","r":[[[44.8,37.2],[36.7,36.8],[36.1,35.8],[36.2,36.7],[34.7,36.8],[29.7,36.1],[27.6,36.7],[26.2,39.5],[29.2,41.2],[33.5,42.0],[38.3,40.9],[42.6,41.6],[44.8,39.7],[44.1,39.4],[44.8,37.2]],[[26.1,41.8],[28.0,42.0],[29.0,41.3],[26.4,40.2],[26.1,41.8]]]},{"n":"Albania","r":[[[21.0,40.8],[20.2,39.6],[19.4,40.3],[19.7,42.7],[21.0,40.8]]]},{"n":"Croatia","r":[[[16.6,46.5],[19.4,45.2],[15.8,44.8],[18.5,42.5],[16.0,43.5],[14.9,45.1],[13.7,45.1],[16.6,46.5]]]},{"n":"Switzerland","r":[[[9.6,47.5],[10.4,46.9],[9.9,46.3],[7.8,45.8],[6.0,46.3],[6.7,47.5],[9.6,47.5]]]},{"n":"Belgium","r":[[[6.2,50.8],[5.7,49.5],[2.5,51.1],[5.0,51.5],[6.2,50.8]]]},{"n":"Netherlands","r":[[[6.9,53.5],[6.2,50.8],[3.3,51.3],[4.7,53.1],[6.9,53.5]]]},{"n":"Portugal","r":[[[-9.0,41.9],[-8.3,42.3],[-6.4,41.4],[-7.9,36.8],[-8.9,36.9],[-8.8,38.3],[-9.5,38.7],[-9.0,41.9]]]},{"n":"Spain","r":[[[-7.5,37.1],[-7.5,39.6],[-6.4,41.4],[-8.3,42.3],[-9.0,41.9],[-9.4,43.0],[-5.4,43.6],[3.0,42.5],[2.1,41.2],[0.8,41.0],[-0.3,39.3],[0.1,38.7],[-2.1,36.7],[-4.4,36.7],[-5.4,35.9],[-7.5,37.1]]]},{"n":"Ireland","r":[[[-6.2,53.9],[-6.8,52.3],[-10.0,51.8],[-9.2,52.9],[-9.7,53.9],[-7.6,55.1],[-7.6,54.1],[-6.2,53.9]]]},{"n":"New Caledonia","r":[[[165.8,-21.1],[166.7,-22.4],[164.0,-20.1],[165.8,-21.1]]]},{"n":"New Zealand","r":[[[176.9,-40.1],[176.0,-41.3],[174.7,-41.3],[175.2,-40.5],[173.8,-39.5],[174.7,-37.4],[172.6,-34.5],[174.3,-35.3],[176.0,-37.6],[178.5,-37.7],[176.9,-40.1]],[[169.7,-43.6],[172.8,-40.5],[173.2,-41.3],[174.0,-40.9],[174.2,-41.8],[172.7,-43.4],[173.1,-43.9],[171.5,-44.2],[170.6,-45.9],[169.3,-46.6],[166.5,-45.9],[169.7,-43.6]]]},{"n":"Australia","r":[[[147.7,-40.8],[148.3,-40.9],[147.9,-43.2],[146.0,-43.5],[144.7,-40.7],[147.7,-40.8]],[[126.1,-32.2],[123.7,-33.9],[119.9,-34.0],[118.0,-35.1],[115.0,-34.2],[115.8,-32.2],[113.3,-26.1],[113.8,-26.5],[113.4,-25.6],[114.2,-26.3],[113.4,-24.4],[113.7,-22.5],[116.7,-20.7],[120.9,-19.7],[123.0,-16.4],[123.9,-17.1],[123.8,-16.1],[125.7,-14.2],[127.1,-13.8],[129.6,-15.0],[130.6,-12.5],[132.6,-12.1],[131.8,-11.3],[132.4,-11.1],[135.3,-12.2],[136.5,-11.9],[137.0,-12.4],[135.5,-15.0],[140.2,-17.7],[141.3,-16.4],[142.5,-10.7],[143.9,-14.5],[144.6,-14.2],[145.4,-15.0],[146.4,-19.0],[148.8,-20.4],[149.7,-22.3],[150.7,-22.4],[150.9,-23.5],[152.9,-25.3],[153.6,-28.1],[152.9,-31.6],[150.0,-37.4],[146.3,-39.0],[145.0,-37.9],[143.6,-38.8],[140.6,-38.0],[139.6,-36.1],[138.1,-35.6],[138.2,-34.4],[136.8,-35.3],[137.8,-32.9],[136.0,-34.9],[134.3,-32.6],[131.3,-31.5],[126.1,-32.2]]]},{"n":"Sri Lanka","r":[[[81.8,7.5],[81.6,6.5],[80.3,6.0],[80.1,9.8],[81.8,7.5]]]},{"n":"China","r":[[[109.5,18.2],[108.6,19.4],[110.8,20.1],[109.5,18.2]],[[80.3,42.3],[80.9,43.2],[80.0,44.9],[82.5,45.5],[83.2,47.3],[85.2,47.0],[85.8,48.5],[87.8,49.3],[91.0,46.9],[90.9,45.3],[95.3,44.2],[96.3,42.7],[100.8,42.7],[105.0,41.6],[109.2,42.5],[111.8,43.7],[111.3,44.5],[111.9,45.1],[113.5,44.8],[117.4,46.7],[119.7,46.7],[118.1,48.1],[115.5,48.1],[116.7,49.9],[119.3,50.1],[121.0,53.3],[125.9,52.8],[127.7,49.8],[130.6,48.7],[131.0,47.8],[135.0,48.5],[133.1,45.1],[131.0,45.0],[130.6,42.4],[130.0,43.0],[128.2,41.5],[126.9,41.8],[124.3,39.9],[121.1,38.9],[122.2,40.4],[121.6,40.9],[117.5,38.7],[119.7,37.2],[120.8,37.9],[122.4,37.5],[122.5,36.9],[121.1,36.7],[119.2,34.9],[121.9,31.7],[121.3,30.7],[122.1,29.8],[121.7,28.2],[118.7,24.5],[115.9,22.8],[110.8,21.4],[110.4,20.3],[109.9,21.4],[107.0,21.8],[106.7,22.8],[105.3,23.4],[101.7,22.3],[101.8,21.2],[99.2,22.1],[98.7,24.1],[97.6,23.9],[98.7,27.5],[96.2,28.4],[96.1,29.5],[92.5,27.9],[90.0,28.3],[88.8,27.3],[88.7,28.1],[85.8,28.2],[78.7,31.5],[78.9,34.3],[76.2,35.9],[73.7,39.4],[80.3,42.3]]]},{"n":"Taiwan","r":[[[121.8,24.4],[120.7,22.0],[120.1,23.6],[121.5,25.3],[121.8,24.4]]]},{"n":"Italy","r":[[[10.4,46.9],[13.8,46.5],[13.9,45.6],[12.3,45.4],[12.6,44.1],[18.4,40.4],[18.3,39.8],[16.9,40.4],[16.4,39.8],[17.1,38.9],[15.7,37.9],[16.1,39.0],[15.4,40.0],[12.1,41.7],[10.2,43.9],[8.9,44.4],[7.4,43.7],[6.8,46.0],[9.0,46.0],[10.4,46.9]],[[14.8,38.1],[15.5,38.2],[15.1,36.6],[12.4,37.6],[14.8,38.1]],[[8.7,40.9],[9.8,40.5],[9.7,39.2],[8.8,38.9],[8.7,40.9]]]},{"n":"Denmark","r":[[[9.9,55.0],[8.5,55.0],[8.1,56.5],[10.6,57.7],[10.2,56.9],[10.9,56.5],[9.6,55.5],[9.9,55.0]],[[12.4,56.1],[12.1,54.8],[11.0,55.4],[12.4,56.1]]]},{"n":"United Kingdom","r":[[[-6.2,53.9],[-7.6,54.1],[-7.6,55.1],[-5.7,54.6],[-6.2,53.9]],[[-3.1,53.4],[-2.9,54.0],[-4.8,54.8],[-5.0,55.8],[-5.6,55.3],[-6.1,56.8],[-5.0,58.6],[-3.0,58.6],[-4.1,57.6],[-2.0,57.7],[-3.1,56.0],[-0.4,54.5],[0.5,52.9],[1.7,52.7],[0.6,50.8],[-5.2,50.0],[-5.8,50.2],[-3.4,51.4],[-5.3,52.0],[-4.2,52.3],[-4.6,53.5],[-3.1,53.4]]]},{"n":"Iceland","r":[[[-14.5,66.5],[-14.7,65.8],[-13.6,65.1],[-18.7,63.5],[-22.8,64.0],[-21.8,64.4],[-24.0,64.9],[-22.2,65.4],[-24.3,65.6],[-23.7,66.3],[-20.6,65.7],[-14.5,66.5]]]},{"n":"Azerbaijan","r":[[[46.4,41.9],[47.4,41.2],[48.6,41.8],[50.4,40.3],[49.6,40.2],[48.9,38.3],[48.0,38.8],[48.1,39.6],[46.5,38.8],[45.6,39.9],[45.0,41.2],[46.5,41.1],[46.4,41.9]]]},{"n":"Georgia","r":[[[40.0,43.4],[45.5,42.5],[46.6,41.2],[41.6,41.5],[41.5,42.6],[40.0,43.4]]]},{"n":"Philippines","r":[[[120.8,12.7],[120.3,13.5],[121.5,13.1],[121.3,12.2],[120.8,12.7]],[[122.6,10.0],[122.9,10.9],[123.3,10.3],[124.1,11.2],[123.0,9.0],[122.6,10.0]],[[126.4,8.4],[126.2,6.3],[125.8,7.3],[125.4,5.6],[124.2,6.2],[123.6,7.8],[121.9,7.2],[123.5,8.7],[123.8,8.2],[125.5,9.0],[125.4,9.8],[126.4,8.4]],[[118.5,9.3],[117.2,8.4],[119.5,11.4],[119.7,10.6],[118.5,9.3]],[[122.3,18.2],[121.7,14.3],[124.0,13.8],[124.1,12.5],[122.9,13.6],[120.6,13.9],[121.0,14.5],[119.9,15.4],[120.7,18.5],[122.3,18.2]],[[122.0,11.4],[123.1,11.2],[122.0,10.4],[122.0,11.4]],[[125.5,12.2],[125.8,11.0],[125.0,11.3],[124.8,10.1],[124.3,12.6],[125.5,12.2]]]},{"n":"Malaysia","r":[[[100.1,6.5],[103.0,5.5],[104.2,1.3],[101.4,2.8],[100.1,6.5]],[[117.9,4.1],[115.9,4.3],[114.6,1.4],[110.5,0.8],[109.8,1.3],[109.7,2.0],[111.2,1.9],[114.2,4.5],[115.3,4.3],[116.7,6.9],[119.2,5.4],[117.9,4.1]]]},{"n":"Brunei","r":[[[115.5,5.4],[114.7,4.0],[114.2,4.5],[115.5,5.4]]]},{"n":"Slovenia","r":[[[13.8,46.5],[16.6,46.5],[15.3,45.5],[13.7,45.5],[13.8,46.5]]]},{"n":"Finland","r":[[[28.6,69.1],[28.4,68.4],[30.0,67.7],[29.1,66.9],[30.2,65.8],[29.5,64.9],[30.4,64.2],[30.0,63.6],[31.5,62.9],[31.1,62.4],[28.1,60.5],[22.9,59.8],[21.3,60.7],[21.5,63.2],[25.4,65.1],[23.6,66.4],[23.5,67.9],[20.6,69.1],[24.7,68.6],[27.7,70.2],[29.0,69.8],[28.6,69.1]]]},{"n":"Slovakia","r":[[[22.6,49.1],[21.9,48.3],[17.9,47.8],[16.9,48.5],[19.3,49.6],[22.6,49.1]]]},{"n":"Czechia","r":[[[15.0,51.1],[18.9,49.5],[17.0,48.6],[14.3,48.6],[12.2,50.3],[15.0,51.1]]]},{"n":"Eritrea","r":[[[36.4,14.4],[36.9,17.0],[38.4,18.0],[39.3,15.9],[43.1,12.7],[42.4,12.5],[40.0,14.5],[37.9,15.0],[37.6,14.2],[36.4,14.4]]]},{"n":"Japan","r":[[[141.9,39.2],[140.3,35.1],[137.2,34.6],[135.8,33.5],[135.1,34.6],[131.0,33.9],[132.0,33.1],[131.3,31.5],[130.2,31.4],[130.4,32.3],[129.4,33.3],[132.6,35.4],[135.7,35.5],[136.7,37.3],[137.4,36.8],[138.9,37.8],[140.1,39.4],[140.3,41.2],[141.4,41.4],[141.9,39.2]],[[144.6,44.0],[145.3,44.4],[145.5,43.3],[143.2,42.0],[141.6,42.7],[141.1,41.6],[140.0,41.6],[139.8,42.6],[141.4,43.4],[142.0,45.6],[144.6,44.0]],[[132.4,33.5],[133.9,34.4],[134.8,33.8],[133.0,32.7],[132.4,33.5]]]},{"n":"Paraguay","r":[[[-58.2,-20.2],[-57.9,-22.1],[-55.8,-22.4],[-55.4,-24.0],[-54.3,-24.0],[-54.8,-26.6],[-55.7,-27.4],[-58.6,-27.1],[-57.8,-25.2],[-62.7,-22.2],[-61.8,-19.6],[-59.1,-19.4],[-58.2,-20.2]]]},{"n":"Yemen","r":[[[52.0,19.0],[53.1,16.7],[52.2,15.6],[43.5,12.6],[42.6,15.2],[43.4,17.6],[47.0,16.9],[49.1,18.6],[52.0,19.0]]]},{"n":"Saudi Arabia","r":[[[35.0,29.4],[37.5,30.0],[38.0,30.5],[37.0,31.5],[39.2,32.2],[44.7,29.2],[48.4,28.6],[52.0,23.0],[55.2,22.7],[55.7,22.0],[55.0,20.0],[49.1,18.6],[47.0,16.9],[43.4,17.6],[42.8,16.3],[39.1,21.3],[38.5,23.7],[34.6,28.1],[35.0,29.4]]]},{"n":"Antarctica","r":[[[-48.7,-78.0],[-45.2,-78.0],[-43.9,-78.5],[-43.3,-80.0],[-50.5,-81.0],[-54.2,-80.6],[-48.7,-78.0]],[[-66.3,-80.3],[-59.6,-80.0],[-60.2,-81.0],[-66.3,-80.3]],[[-73.9,-71.3],[-72.1,-71.2],[-71.7,-69.5],[-70.3,-68.9],[-68.3,-71.4],[-68.8,-72.2],[-72.4,-72.5],[-75.0,-72.1],[-73.9,-71.3]],[[-122.6,-73.7],[-118.7,-73.5],[-120.2,-74.1],[-122.6,-73.7]],[[-163.7,-78.6],[-161.2,-78.4],[-159.2,-79.5],[-163.7,-78.6]],[[180,-84.7],[180,-90],[-180,-90],[-180,-84.7],[-179.1,-84.1],[-174.4,-84.5],[-170.0,-83.9],[-158.1,-85.4],[-143.1,-85.0],[-153.6,-83.7],[-152.9,-82.0],[-156.8,-81.1],[-150.6,-81.3],[-146.4,-80.3],[-155.3,-79.1],[-158.1,-78.0],[-158.4,-76.9],[-151.3,-77.4],[-146.1,-76.5],[-146.5,-75.7],[-144.9,-75.2],[-135.2,-74.3],[-119.7,-74.5],[-113.9,-73.7],[-112.3,-74.7],[-100.6,-75.3],[-100.1,-74.9],[-102.5,-74.1],[-103.7,-72.6],[-97.7,-73.6],[-90.1,-73.3],[-89.2,-72.6],[-81.5,-73.9],[-80.3,-73.1],[-74.9,-73.9],[-67.4,-72.5],[-68.5,-69.7],[-67.3,-66.9],[-63.0,-64.6],[-57.8,-63.3],[-57.2,-63.5],[-57.6,-63.9],[-62.0,-64.8],[-62.6,-65.5],[-62.1,-66.2],[-65.7,-68.0],[-61.8,-70.7],[-60.8,-73.7],[-64.4,-75.3],[-70.6,-76.6],[-77.2,-76.7],[-73.7,-77.9],[-78.0,-78.8],[-75.4,-80.3],[-63.3,-81.7],[-58.2,-83.2],[-49.8,-81.7],[-42.8,-82.1],[-28.5,-80.3],[-29.7,-79.3],[-35.6,-79.5],[-35.8,-78.3],[-17.5,-75.1],[-15.7,-74.5],[-15.4,-74.1],[-16.5,-73.9],[-15.4,-73.1],[-10.3,-71.3],[-7.4,-71.7],[-6.9,-70.9],[-0.2,-71.6],[7.7,-69.9],[10.8,-70.8],[17.0,-69.9],[27.1,-70.5],[32.0,-69.7],[33.9,-68.5],[38.6,-69.8],[54.5,-65.8],[61.4,-68.0],[64.1,-67.4],[68.9,-67.9],[69.6,-69.7],[67.8,-70.3],[69.1,-70.7],[67.9,-71.9],[69.9,-72.3],[73.9,-69.9],[77.6,-69.5],[82.8,-67.2],[86.8,-67.2],[88.0,-66.2],[89.7,-67.2],[95.8,-67.4],[99.7,-67.2],[102.8,-65.6],[107.2,-67.0],[113.6,-65.9],[119.8,-67.3],[123.2,-66.5],[134.8,-66.2],[135.1,-65.3],[137.5,-67.0],[145.5,-66.9],[148.8,-68.4],[154.3,-68.6],[161.6,-70.6],[171.2,-71.7],[169.3,-73.7],[166.1,-74.4],[163.6,-76.2],[163.5,-77.1],[164.7,-78.2],[167.0,-78.8],[161.8,-79.2],[159.8,-80.9],[169.4,-83.8],[180,-84.7]]]},{"n":"Morocco","r":[[[-2.2,35.2],[-1.3,32.3],[-8.7,28.8],[-8.8,27.1],[-11.4,26.9],[-14.8,21.5],[-17.0,21.4],[-14.4,26.3],[-9.6,29.9],[-9.8,31.2],[-8.7,33.2],[-6.9,34.1],[-5.9,35.8],[-2.2,35.2]]]},{"n":"Egypt","r":[[[36.9,22],[25,22],[24.8,31.1],[34.3,31.2],[34.9,29.5],[34.2,27.8],[32.3,29.8],[35.7,23.9],[35.5,23.1],[36.9,22]]]},{"n":"Libya","r":[[[25,22],[25,20.0],[23.8,19.6],[15.9,23.4],[14.1,22.5],[10.3,24.4],[9.3,26.1],[10.0,31.4],[11.5,33.1],[15.2,32.3],[15.7,31.4],[19.1,30.3],[20.9,32.7],[24.9,31.9],[25,22]]]},{"n":"Ethiopia","r":[[[47.8,8.0],[45.0,5.0],[41.9,3.9],[40.8,4.3],[39.6,3.4],[36.2,4.4],[33.0,7.8],[36.4,14.4],[37.6,14.2],[37.9,15.0],[41.6,13.5],[42.4,12.5],[41.8,11.1],[42.6,11.1],[43.7,9.2],[47.8,8.0]]]},{"n":"Djibouti","r":[[[42.4,12.5],[43.3,12.4],[42.8,10.9],[41.7,11.4],[42.4,12.5]]]},{"n":"Somaliland","r":[[[48.9,11.4],[48.9,9.5],[47.8,8.0],[43.7,9.2],[42.6,10.6],[43.1,11.5],[44.1,10.4],[48.9,11.4]]]},{"n":"Uganda","r":[[[33.9,-0.9],[29.6,-1.3],[31.2,3.8],[34.0,4.2],[34.5,3.6],[35.0,1.9],[33.9,-0.9]]]},{"n":"Rwanda","r":[[[30.4,-1.1],[30.8,-2.3],[29.0,-2.8],[29.3,-1.6],[30.4,-1.1]]]},{"n":"Bosnia and Herz.","r":[[[18.6,42.6],[16.0,45.2],[19.4,44.9],[19.5,43.6],[18.6,42.6]]]},{"n":"North Macedonia","r":[[[22.4,42.3],[23.0,41.3],[20.6,41.1],[20.8,42.1],[22.4,42.3]]]},{"n":"Serbia","r":[[[18.8,45.9],[20.2,46.1],[22.7,44.6],[22.4,42.3],[19.2,43.5],[18.8,45.9]]]},{"n":"Montenegro","r":[[[20.1,42.6],[19.4,41.9],[18.5,42.5],[19.2,43.5],[20.1,42.6]]]},{"n":"Kosovo","r":[[[20.6,41.9],[20.6,43.2],[21.8,42.7],[20.6,41.9]]]},{"n":"S. Sudan","r":[[[30.8,3.5],[29.7,4.6],[28.0,4.4],[23.9,8.6],[25.1,10.3],[28.0,9.4],[30.0,10.3],[31.4,9.8],[32.4,11.1],[32.1,12.0],[33.2,12.2],[34.0,8.7],[33.0,7.8],[35.3,5.5],[33.4,3.8],[30.8,3.5]]]}];
+
+/* ----- globo (canvas, mapa real) ----- */
+const HEX={paper:"#E8EAE3",ink:"#1F211C",land:"#CDD0C5",landLine:"#A7AB9C",ocean:"#DEE1D8",rule:"#9DA194"};
+const TCOL={ciencia:"#1F5FA8",fermentacao:"#7A4DA0",especiarias:"#C98A00",italia:"#157A6E",fogo:"#D9472A",brasil:"#2E8B4F",mundo:"#DD6293"};
+/* COVERED é derivado dos pinos (campo geo de cada pino) */
+const PINS = CATALOGO.pins;
+const COVERED = {}; PINS.forEach(p=>{ if(p.geo) COVERED[p.geo]=p.theme; });
+
+const RAD=Math.PI/180;
+const GR=(()=>{const lines=[];for(let lo=-180;lo<180;lo+=30){const a=[];for(let la=-80;la<=80;la+=5)a.push([la,lo]);lines.push(a);}for(let la=-60;la<=60;la+=30){const a=[];for(let lo=-180;lo<=180;lo+=5)a.push([la,lo]);lines.push(a);}return lines;})();
+
+const cv=document.getElementById('globe-canvas'), ctx=cv.getContext('2d');
+let CW=340,CH=340,R=160,CX=170,CY=170;
+let lon0=-50, lat0=16, dragging=false, moved=false, px=0, py=0, lastT=0, over=false, selPin=-1;
+const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gDetail=document.getElementById('g-detail');
+
+function sizeCanvas(){
+  const dpr=window.devicePixelRatio||1;
+  let w=cv.parentElement?cv.parentElement.clientWidth:340;
+  if(!w||w<60) w=340; w=Math.min(w,360);
+  CW=CH=w; CX=CY=w/2; R=w/2-8;
+  cv.width=Math.round(w*dpr); cv.height=Math.round(w*dpr);
+  cv.style.width=w+'px'; cv.style.height=w+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function pj(lat,lon){
+  const f=lat*RAD,l=lon*RAD,f0=lat0*RAD,dl=(lon-lon0)*RAD;
+  const cosc=Math.sin(f0)*Math.sin(f)+Math.cos(f0)*Math.cos(f)*Math.cos(dl);
+  const x=R*Math.cos(f)*Math.sin(dl), y=R*(Math.cos(f0)*Math.sin(f)-Math.sin(f0)*Math.cos(f)*Math.cos(dl));
+  return [CX+x, CY-y, cosc, cosc>=-0.02];
+}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
+
+function drawGlobe(){
+  ctx.clearRect(0,0,CW,CH);
+  ctx.beginPath(); ctx.arc(CX,CY,R,0,Math.PI*2); ctx.fillStyle=HEX.ocean; ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(CX,CY,R,0,Math.PI*2); ctx.clip();
+  // graticule
+  ctx.strokeStyle=HEX.rule; ctx.lineWidth=0.5; ctx.globalAlpha=0.4;
+  for(const line of GR){ ctx.beginPath(); let pen=false; for(const p of line){ const r=pj(p[0],p[1]); if(r[3]){ pen?ctx.lineTo(r[0],r[1]):ctx.moveTo(r[0],r[1]); pen=true; } else pen=false; } ctx.stroke(); }
+  ctx.globalAlpha=1;
+  // countries
+  for(const c of WORLD){ const tint=COVERED[c.n]; const fill=tint?hexA(TCOL[tint],0.5):HEX.land;
+    for(const ring of c.r){ let started=false, vis=0; ctx.beginPath();
+      for(const pt of ring){ const r=pj(pt[1],pt[0]); if(r[3]){ started?ctx.lineTo(r[0],r[1]):ctx.moveTo(r[0],r[1]); started=true; vis++; } }
+      if(vis<3) continue; ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=HEX.landLine; ctx.lineWidth=0.4; ctx.stroke();
+    }
+  }
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(CX,CY,R,0,Math.PI*2); ctx.strokeStyle=HEX.ink; ctx.lineWidth=1.4; ctx.stroke();
+  // pins
+  PINS.forEach((p,i)=>{ const r=pj(p.lat,p.lon); if(!r[3]) return;
+    const depth=Math.max(0,r[2]), col=TCOL[p.theme], sel=i===selPin;
+    const rad=(sel?5:3.2)+1.3*depth, al=0.45+0.55*depth;
+    ctx.globalAlpha=al; ctx.beginPath(); ctx.arc(r[0],r[1],rad,0,Math.PI*2); ctx.fillStyle=col; ctx.fill();
+    ctx.lineWidth=1; ctx.strokeStyle=HEX.ink; ctx.stroke(); ctx.globalAlpha=1;
+    if(sel){ ctx.beginPath(); ctx.arc(r[0],r[1],rad+3.5,0,Math.PI*2); ctx.strokeStyle=HEX.ink; ctx.lineWidth=1.2; ctx.stroke(); }
+  });
+  // label for selected
+  if(selPin>=0){ const p=PINS[selPin], r=pj(p.lat,p.lon);
+    if(r[3]){ ctx.font='600 11px "Space Mono", monospace'; ctx.textBaseline='middle';
+      const tw=ctx.measureText(p.name).width; let lx=r[0]+11; if(lx+tw+3>CW) lx=r[0]-11-tw;
+      ctx.fillStyle='rgba(232,234,227,0.88)'; ctx.fillRect(lx-3,r[1]-8,tw+6,16);
+      ctx.fillStyle=HEX.ink; ctx.fillText(p.name,lx,r[1]);
+    }
+  }
+}
+function renderPin(){ const p=PINS[selPin], th=THEMES[p.theme];
+  const books=p.books.map(t=>{const b=byTitle(t);const c=b?THEMES[b.th].color:th.color;return '<span class="g-book"><span class="sw" style="background:'+c+'"></span>'+t+'</span>';}).join('');
+  gDetail.innerHTML='<span class="d-theme"><span class="sw" style="background:'+th.color+'"></span>'+p.name+'</span><p class="g-cuisine">'+p.cuisine+'</p><div class="g-books">'+books+'</div>';
+}
+function pickPin(mx,my){ let best=-1, bd=15*15; PINS.forEach((p,i)=>{ const r=pj(p.lat,p.lon); if(!r[3])return; const dx=r[0]-mx,dy=r[1]-my,d=dx*dx+dy*dy; if(d<bd){bd=d;best=i;} }); return best; }
+
+cv.addEventListener('pointerdown',e=>{dragging=true;moved=false;px=e.clientX;py=e.clientY;});
+cv.addEventListener('pointermove',e=>{ if(!dragging)return; const dx=e.clientX-px,dy=e.clientY-py; if(Math.abs(dx)+Math.abs(dy)>3)moved=true; px=e.clientX;py=e.clientY; lon0-=dx*0.45; lat0=Math.max(-82,Math.min(82,lat0+dy*0.45)); drawGlobe(); });
+window.addEventListener('pointerup',e=>{ if(dragging&&!moved){ const rect=cv.getBoundingClientRect(); const mx=e.clientX-rect.left,my=e.clientY-rect.top; if(mx>=0&&my>=0&&mx<=CW&&my<=CH){ const pick=pickPin(mx,my); if(pick>=0){ selPin=pick; renderPin(); } } drawGlobe(); } dragging=false; });
+cv.addEventListener('pointercancel',()=>{dragging=false;});
+cv.addEventListener('pointerenter',()=>over=true);
+cv.addEventListener('pointerleave',()=>over=false);
+function tick(t){ const active=document.getElementById('globo').classList.contains('active'); if(active&&!dragging&&!over&&!reduced){ if(t-lastT>33){ lon0+=0.13; lastT=t; drawGlobe(); } } requestAnimationFrame(tick); }
+window.addEventListener('resize',()=>{ if(document.getElementById('globo').classList.contains('active')){ sizeCanvas(); drawGlobe(); } });
+const gleg=document.getElementById('g-legend');
+["ciencia","fermentacao","italia","fogo","brasil","mundo"].forEach(k=>{const e=document.createElement('span');e.className='leg';e.innerHTML='<span class="sw" style="background:'+THEMES[k].color+'"></span>'+THEMES[k].label;gleg.appendChild(e);});
+sizeCanvas(); drawGlobe(); requestAnimationFrame(tick);
+
+/* ----- próximos livros ----- */
+const SUGGEST = CATALOGO.suggestions;
+function sugCard(s){
+  const corr='<div class="sug-corr"><b>Conversa com</b>'+s.corr.map(c=>'<em>'+c+'</em>').join(' · ')+'</div>';
+  return '<div class="sug-card">'+coverTile(s.title,s.author,s.th,true)+
+    '<div class="sug-text"><span class="sug-tag">'+s.tag+'</span>'+
+    '<h4 class="sug-title">'+s.title+'</h4><p class="sug-author">'+s.author+'</p>'+
+    '<p class="sug-why">'+s.why+'</p>'+corr+'</div></div>';
+}
+document.getElementById('sug-territorio').innerHTML=
+  '<h3 class="sug-gt">Novos territórios <span class="n">literais</span></h3>'+
+  '<p class="sug-gsub">Cozinhas e países que sua estante ainda não pisou.</p>'+
+  SUGGEST.filter(s=>s.g==="t").map(sugCard).join('');
+document.getElementById('sug-aprofundar').innerHTML=
+  '<h3 class="sug-gt">Aprofundar a estante <span class="n">figurados</span></h3>'+
+  '<p class="sug-gsub">Técnicas e temas que faltam pra fechar o círculo do que você já tem.</p>'+
+  SUGGEST.filter(s=>s.g==="a").map(sugCard).join('');
+
+/* ----- roleta ----- */
+const PROVS=[
+  {th:"ciencia",book:"Salt Fat Acid Heat",a:"Samin Nosrat",text:"Faça o teste dos quatro: prove o que você cozinhou e pergunte se falta SAL, GORDURA, ÁCIDO ou CALOR. Quase sempre é um só — e raramente é gordura."},
+  {th:"ciencia",book:"The Flavor Matrix",a:"Briscione & Parkhurst",text:"Abra a matriz num ingrediente que está na sua geladeira agora e siga uma ponte aromática que você nunca testou. Anote o resultado."},
+  {th:"fermentacao",book:"The Noma Guide to Fermentation",a:"Redzepi & Zilber",text:"Comece um lacto-fermentado neste fim de semana. É a forma mais barata de somar umami e acidez ao prato sem somar um grama de gordura."},
+  {th:"fermentacao",book:"Cooking with Japanese Pickles",a:"Takako Yokoyama",text:"Tsukemono expresso: rabanete ou pepino em salga rápida enquanto a proteína descansa. Crocância e frescor instantâneos pro prato leve."},
+  {th:"italia",book:"Fundamentos da Cozinha Italiana Clássica",a:"Marcella Hazan",text:"Bata o filé bem fino e faça uma scaloppine: selada em minutos, jantar naturalmente leve. A Hazan diria que o segredo é não cozinhar demais."},
+  {th:"italia",book:"As Mentiras da Nonna",a:"Alberto Grandi",text:"Escolha um prato “tradicional italiano” que você ama e investigue a idade real dele. Grandi aposta que é mais novo (e mais inventado) do que parece."},
+  {th:"fogo",book:"Siete Fuegos",a:"Francis Mallmann",text:"Das 7 técnicas do Mallmann, qual você nunca tentou? Rescoldo — direto na brasa — rende um legume denso fora de série e quase sem gordura."},
+  {th:"fogo",book:"Libro Gordo",a:"Pedro Peña & Germán Sitz",text:"Pegue uma carne magra de churrasco e finalize com um molho asiático fermentado no lugar do chimichurri. Brasa + Oriente."},
+  {th:"brasil",book:"Comida Comum",a:"Neide Rigo",text:"Escolha uma folha que você costuma ignorar como “mato” e refogue com alho. A Neide Rigo trata PANC como ingrediente nobre — e quase sem caloria."},
+  {th:"brasil",book:"Formação da Culinária Brasileira",a:"Carlos Alberto Dória",text:"Pense num prato seu de toda semana e rastreie de onde veio cada elemento. A “cozinha inzoneira” do Dória é improviso virado identidade."},
+  {th:"brasil",book:"Ingredientes para uma Confeitaria Brasileira",a:"Joyce Galvão",text:"Na próxima sobremesa, troque um ingrediente importado por um nativo. A Joyce Galvão pede pra confeitaria brasileira parar de pedir desculpas."},
+  {th:"mundo",book:"1080 Recetas de Cocina",a:"Simone Ortega",text:"Estofado castelhano: vinho tinto + páprica defumada no lugar do branco. Empurra o guisado pro lado escuro e robusto — e dispensa a farinha de empanar."},
+  {th:"mundo",book:"Todas as Sextas",a:"Paola Carosella",text:"Faça um molho-mãe no domingo (romesco, aïoli ou um bom caldo) e use a semana toda. A Carosella vive de bases prontas na geladeira."},
+  {th:"mundo",book:"In Bibi's Kitchen",a:"Hawa Hassan",text:"Pegue um ensopado que você já faz e troque só a estante de especiarias pela rota do Índico. Mesmo prato, outro mundo."},
+  {th:"mundo",book:"How to Make the Best Coffee at Home",a:"James Hoffmann",text:"Antes da próxima xícara, mude só a água — sem tocar em grão ou método. Hoffmann jura que é o ingrediente que ninguém ajusta."},
+  {th:"ciencia",book:"Salt Fat Acid Heat",a:"Samin Nosrat",text:"No seu próximo hambúrguer de patinho: MSG e pimenta na mistura, sal só na superfície na hora de selar. Umami por dentro, crosta por fora, textura intacta."},
+];
+let lastProv=-1;
+const shuffle=document.getElementById('shuffle'), provHost=document.getElementById('prov-host');
+shuffle.addEventListener('click',()=>{
+  let n;do{n=Math.floor(Math.random()*PROVS.length);}while(n===lastProv&&PROVS.length>1);lastProv=n;
+  const p=PROVS[n],th=THEMES[p.th];
+  provHost.innerHTML='<div class="prov"><span class="p-theme"><span class="sw" style="background:'+th.color+'"></span>'+th.label+'</span><p class="p-text">'+p.text+'</p><p class="p-book">'+p.book+' <span>· '+p.a+'</span></p></div>';
+  shuffle.textContent='Sortear outra';
+});
+
+
+/* =====================================================================
+   O DEBATE — grafo de tensões e complementaridades (vanilla, sem libs)
+   ===================================================================== */
+(function(){
+  var EMBER="#D9472A", PINE="#157A6E", SVGNS="http://www.w3.org/2000/svg";
+  var SUG = CATALOGO.suggestions || [];
+  function sugByTitle(t){ return SUG.find(function(s){ return s.title===t; }); }
+
+  /* a=título, b=título, t='tensao'|'compl', arg=argumento, flag=proveniência/honestidade, w=peso(0..1) */
+  var RELACOES = [
+    /* — tensões — */
+    {a:"As Mentiras da Nonna", b:"Fundamentos da Cozinha Italiana Clássica", t:"tensao", w:1, arg:"Grandi mostra que boa parte da 'tradição' italiana — do parmesão ao panetone — é invenção recente e marketing; a Hazan a trata como cânone atemporal, sem atalhos. Polos opostos do eixo vertical: 88 contra 14.", flag:"Tensão de ideias · a sua Hazan já cita o Grandi no 'conversa com'."},
+    {a:"The Pasta Man", b:"Fundamentos da Cozinha Italiana Clássica", t:"tensao", w:0.9, arg:"Zielonka trata a massa como design — cores laminadas, formas inventadas; a Hazan diz que massa é técnica herdada, feita do jeito certo. Reinvenção formal contra ortodoxia.", flag:"Tensão de ideias · puxada do seu 'conversa com'."},
+    {a:"The Noma Guide to Fermentation", b:"In Bibi's Kitchen", t:"tensao", w:1, arg:"O Noma reinventa a tradição com precisão de laboratório; In Bibi's transmite a herança oral das avós, intacta. É a sua nota do mapa virada aresta: o Noma lá embaixo (92), as bibis lá no alto (9).", flag:"Tensão de ideias · honra contra reinventa."},
+    {a:"The Flavor Matrix", b:"Salt Fat Acid Heat", t:"tensao", w:0.9, arg:"Dois métodos rivais de decidir o que combina: a Matrix harmoniza por compostos aromáticos (química, dados); a Samin, por princípios sensoriais e ajuste no paladar. Laboratório contra língua.", flag:"Tensão de método · e os dois se citam — briga entre amigos."},
+    {a:"A Arte da Fermentação", b:"The Noma Guide to Fermentation", t:"tensao", w:1, arg:"Katz: fermentar é saber popular, de quintal, que não precisa de jaleco; o Noma: fermentar com balança, pH e protocolo. Antropologia contra engenharia.", flag:"Tensão de ideias · seu texto chama o Katz de 'contraponto antropológico aos guias do Noma'. (Wishlist.)"},
+    {a:"A Arte da Fermentação", b:"The Noma Guide to Building Flavour", t:"tensao", w:0.6, arg:"Mesma briga, segundo round: o Katz vê o sabor nascendo do gesto popular e do acaso; o Building Flavour, de uma despensa construída com método. Folk contra sistema.", flag:"Tensão de ideias · o Katz é contraponto aos dois guias do Noma. (Wishlist.)"},
+    {a:"You and I Eat the Same", b:"In Bibi's Kitchen", t:"tensao", w:1, arg:"Ying defende que as cozinhas se parecem mais do que diferem — a fronteira é arbitrária; In Bibi's celebra exatamente o que é insubstituível naquelas oito avós, naqueles lugares. Universal contra particular.", flag:"Tensão de ideias · curada."},
+    {a:"Pastry Temple", b:"Ingredientes para uma Confeitaria Brasileira", t:"tensao", w:0.8, arg:"Duas ideias de doçaria: o Pastry Temple persegue a técnica europeia dos laminados (manteiga, dobras, frio); a Joyce Galvão quer o açúcar e a fruta brasileiros como base, não exceção. Técnica importada contra ingrediente nativo.", flag:"Tensão de ideias · puxada do seu 'conversa com'."},
+    /* — complementaridades — */
+    {a:"As Mentiras da Nonna", b:"Formação da Culinária Brasileira", t:"compl", w:1, arg:"Os dois desmontam o mito da cozinha nacional 'pura': Grandi diz que a tradição é invenção recente; o Dória, que não existe 'a' cozinha brasileira, só muitas, mestiças. Mesma faca, alvos diferentes.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"As Mentiras da Nonna", b:"You and I Eat the Same", t:"compl", w:0.9, arg:"Anti-essencialismo a dois: se a tradição é inventada (Grandi) e as fronteiras são arbitrárias (Ying), a ideia de 'autêntico nacional' desinfla por completo.", flag:"Curada — o trio anti-mito."},
+    {a:"Formação da Culinária Brasileira", b:"You and I Eat the Same", t:"compl", w:1, arg:"O Dória dissolve o nacional por dentro (é tudo mestiço e plural); o Ying, por fora (todo mundo come o mesmo). Juntos fecham o cerco contra a cozinha 'pura'.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"Formação da Culinária Brasileira", b:"Comida Comum", t:"compl", w:1, arg:"O Dória dá a teoria — a 'cozinha inzoneira', improviso e mestiçagem como método; a Neide Rigo mostra a prática viva, com o mato/PANC do quintal virando ingrediente nobre. Tese e cozinha do dia.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"Formação da Culinária Brasileira", b:"A Culinária Caipira da Paulistânia", t:"compl", w:1, arg:"O Dória teórico vira Dória prático: a sociologia da comida brasileira aterrissa em receitas caipiras (raiz guarani + portuguesa). A ideia ganha fogão. (Wishlist.)", flag:"Da sua sugestão — 'o Dória teórico virando prática regional'."},
+    {a:"Comida Comum", b:"A Culinária Caipira da Paulistânia", t:"compl", w:0.8, arg:"Duas faces do Brasil que se come de verdade: o mato urbano da Neide Rigo e a roça caipira da Paulistânia — ingredientes que os clássicos ignoram. (Wishlist.)", flag:"Curada — eixo Brasil cotidiano."},
+    {a:"Comida Comum", b:"Misturando Sabores", t:"compl", w:0.8, arg:"A Neide Rigo expande o que conta como ingrediente brasileiro; o Misturando Sabores ensina a temperá-lo na chave daqui, sem importar tudo. Ingrediente nativo + tempero nativo.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"Misturando Sabores", b:"Speciarium", t:"compl", w:0.8, arg:"Mesma matéria, duas escalas: o Speciarium é o atlas global das especiarias; o Misturando Sabores as traduz pro repertório brasileiro. Mundo e quintal.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"Formação da Culinária Brasileira", b:"Ingredientes para uma Confeitaria Brasileira", t:"compl", w:0.8, arg:"A confeitaria entra no projeto do Dória: a Joyce Galvão quer frutas, raízes e açúcares do Brasil como base da doçaria, não exceção. Identidade brasileira também na sobremesa.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"Cooking with Japanese Pickles", b:"The Japanese Art of Pickling & Fermenting", t:"compl", w:1, arg:"A dupla do tsukemono: o caseiro e direto da Yokoyama e o panorama amplo da Nakazawa — do picles relâmpago ao nukazuke de farelo. Mesmo ofício, duas profundidades.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"Cooking with Japanese Pickles", b:"The Noma Guide to Fermentation", t:"compl", w:0.7, arg:"O tsukemono tradicional encontra o laboratório dinamarquês: mesma química de lacto-fermentação, uma pela tradição, outra pelo método.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"The Japanese Art of Pickling & Fermenting", b:"The Noma Guide to Fermentation", t:"compl", w:0.7, arg:"A tradição japonesa da conserva e o protocolo do Noma cobrem o mesmo terreno de salga e fermento — o tempo como ingrediente em duas gramáticas.", flag:"Curada — família da fermentação."},
+    {a:"A Arte da Fermentação", b:"The Japanese Art of Pickling & Fermenting", t:"compl", w:0.8, arg:"Apesar de brigar com o Noma, o Katz abraça a conserva tradicional japonesa: ambos veem fermentar como saber transmitido, não inventado. (Wishlist.)", flag:"Da sua sugestão — Katz dialoga com a conserva tradicional."},
+    {a:"The Noma Guide to Fermentation", b:"The Noma Guide to Building Flavour", t:"compl", w:0.4, arg:"A sequência da casa: primeiro você fermenta (lacto, koji, garum), depois constrói o prato com esses fundos. Fabricar o tijolo e levantar a parede.", flag:"Sequência óbvia — peso menor."},
+    {a:"The Noma Guide to Building Flavour", b:"The Flavor Matrix", t:"compl", w:0.7, arg:"O Building Flavour ensina a montar profundidade a partir da despensa; a Matrix diz quais aromas se atraem. Construir o sabor + o mapa de quem combina com quem.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"Islas: A Celebration of Tropical Cooking", b:"In Bibi's Kitchen", t:"compl", w:1, arg:"Almas gêmeas da diáspora tropical: ilhas de três oceanos (Islas) e avós do Índico africano (In Bibi's), as duas amarrando receita a história e lugar. É o seu modelo de cookbook.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"1080 Recetas de Cocina", b:"Fundamentos da Cozinha Italiana Clássica", t:"compl", w:0.9, arg:"Os dois pilares canônicos da cozinha caseira europeia: a 'bíblia' espanhola da Ortega e o cânone italiano da Hazan. Repertório vasto + fundamentos sem atalho.", flag:"Curada — dupla de clássicos europeus."},
+    {a:"1080 Recetas de Cocina", b:"Mastering the Art of French Cooking, Vol. 1", t:"compl", w:0.8, arg:"Espanha encontra França no mesmo gesto: dois compêndios que codificam a cozinha clássica de um país inteiro para o cozinheiro de casa. (Wishlist.)", flag:"Curada — eixo dos clássicos."},
+    {a:"Fundamentos da Cozinha Italiana Clássica", b:"Mastering the Art of French Cooking, Vol. 1", t:"compl", w:1, arg:"A Hazan é a Julia Child da Itália; a Julia Child é a Hazan da França. As duas vozes que ensinaram o Ocidente a cozinhar 'do jeito certo'. (Wishlist.)", flag:"Da sua sugestão — 'a Hazan da França'."},
+    {a:"Um Tesouro da Cozinha Clássica", b:"1080 Recetas de Cocina", t:"compl", w:0.6, arg:"Duas estantes de referência-base lado a lado: 300+ clássicos do dia a dia (Butler) e as receitas concisas da Ortega. O acervo de fundo de quem cozinha clássico.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"Siete Fuegos: Mi Cocina Argentina", b:"Libro Gordo", t:"compl", w:0.9, arg:"Dois tratados do fogo argentino: a filosofia da lenha e das técnicas do Mallmann e a parrilla-arte do Niño Gordo. Brasa clássica e brasa de autor.", flag:"Já ligados no seu 'conversa com'."},
+    {a:"Libro Gordo", b:"The Noma Guide to Fermentation", t:"compl", w:0.7, arg:"O Libro Gordo cruza a parrilla com fermentados e condimentos asiáticos — é por aí que o fogo argentino dá a mão ao laboratório de fermentação do Noma.", flag:"Já ligado no seu 'conversa com'."},
+    {a:"You and I Eat the Same", b:"Jerusalem", t:"compl", w:0.9, arg:"A prova prática da tese do Ying: israelenses e palestinos cozinhando o 'mesmo' prato com almas diferentes. Comida como ponte exatamente onde a política levanta muros. (Wishlist.)", flag:"Da sua sugestão — 'ecoa o comemos o mesmo do Ying'."},
+    {a:"Invitation to a Banquet", b:"Formação da Culinária Brasileira", t:"compl", w:0.9, arg:"O Dória da China: nenhum dos dois é livro de receitas — são a história e a identidade de uma cozinha nacional contadas a sério. Brasil e China pelo mesmo método. (Wishlist.)", flag:"Da sua sugestão — 'o equivalente chinês do Dória'."},
+    {a:"Invitation to a Banquet", b:"As Mentiras da Nonna", t:"compl", w:0.6, arg:"Mesma família — comida como história e cultura, não receita. A Dunlop narra a identidade chinesa; o Grandi audita a italiana. Celebrar e desmascarar são dois usos da mesma lente. (Wishlist.)", flag:"Da sua sugestão (corr)."},
+    {a:"Good Things", b:"Salt Fat Acid Heat", t:"compl", w:0.5, arg:"A mesma Samin, dez anos depois: do método (SFAH) ao cotidiano com ritual e afeto (Good Things). Princípio e prática diária pela mesma autora.", flag:"Já ligado no seu 'conversa com'."},
+    {a:"How to Make the Best Coffee at Home", b:"The Four Horsemen", t:"compl", w:0.7, arg:"O lado bebida da estante: o café nível barista do Hoffmann e o vinho natural da mesa do Four Horsemen — duas obsessões por fermento e origem no copo. (Wishlist.)", flag:"Da sua sugestão — 'faz par com o café do Hoffmann'."}
+  ];
+
+  var stage=document.getElementById('debate-stage'),
+      svg=document.getElementById('debate-edges'),
+      detailEl=document.getElementById('debate-detail'),
+      legendEl=document.getElementById('debate-legend'),
+      controlsEl=document.getElementById('debate-controls');
+
+  var built=false, W=0, H=0, alpha=0, raf=null, pad=52;
+  var nodes=[], edges=[], nodeByT={}, filterType='all', sel=null;
+
+  function ensureNode(title){
+    if(nodeByT[title]) return nodeByT[title];
+    var b=byTitle(title), th, a, ghost=false, s=null;
+    if(b){ th=b.th; a=b.a; }
+    else { s=sugByTitle(title); if(!s) return null; th=s.th; a=s.author; ghost=true; }
+    var n={ t:title, a:a, th:th, ghost:ghost, book:b||null, sug:s,
+            x:0, y:0, vx:0, vy:0, fx:null, fy:null, deg:0, el:null, _moved:false };
+    nodes.push(n); nodeByT[title]=n; return n;
+  }
+
+  function measure(){ W=stage.clientWidth||700; H=stage.clientHeight||520; }
+
+  function build(){
+    if(built) return;
+    RELACOES.forEach(function(r){
+      var na=ensureNode(r.a), nb=ensureNode(r.b);
+      if(!na||!nb){ if(window.console&&console.warn) console.warn('Relação ignorada (livro não encontrado):', r.a, '↔', r.b); return; }
+      na.deg++; nb.deg++;
+      edges.push({ a:na, b:nb, t:r.t, arg:r.arg, flag:r.flag, w:(r.w||0.8), vis:null, hit:null, on:true });
+    });
+    measure();
+    nodes.forEach(function(n){
+      if(n.book){ n.x=pad+(n.book.mx/100)*(W-2*pad)+(Math.random()*30-15); n.y=pad+(n.book.my/100)*(H-2*pad)+(Math.random()*30-15); }
+      else { n.x=W/2+(Math.random()*140-70); n.y=H/2+(Math.random()*140-70); }
+    });
+    edges.forEach(function(e){
+      var vis=document.createElementNS(SVGNS,'line');
+      vis.setAttribute('class','edge '+(e.t==='tensao'?'tensao':'compl'));
+      vis.setAttribute('stroke', e.t==='tensao'?EMBER:PINE);
+      vis.setAttribute('stroke-width', String(1.4+e.w*1.8));
+      vis.setAttribute('stroke-linecap','round');
+      if(e.t==='tensao') vis.setAttribute('stroke-dasharray','5 5');
+      vis.style.pointerEvents='none';
+      var hit=document.createElementNS(SVGNS,'line');
+      hit.setAttribute('stroke','transparent'); hit.setAttribute('stroke-width','16');
+      hit.style.pointerEvents='stroke'; hit.style.cursor='pointer';
+      svg.appendChild(vis); svg.appendChild(hit);
+      e.vis=vis; e.hit=hit;
+      hit.addEventListener('click', function(ev){ ev.stopPropagation(); selectEdge(e); });
+      hit.addEventListener('mouseenter', function(){ if(!sel) e.vis.classList.add('hot'); });
+      hit.addEventListener('mouseleave', function(){ if(!sel) e.vis.classList.remove('hot'); });
+    });
+    nodes.forEach(function(n){
+      var el=document.createElement('button');
+      el.className='gnode'+(n.ghost?' ghost':'');
+      el.style.setProperty('--cv', CVAR[n.th]||'#777');
+      el.textContent=n.t; el.title=n.t+' — '+n.a;
+      stage.appendChild(el); n.el=el;
+      attachDrag(n);
+      el.addEventListener('click', function(ev){ if(n._moved){ n._moved=false; return; } ev.stopPropagation(); selectNode(n); });
+    });
+    stage.addEventListener('click', function(){ clearSel(); });
+    buildControls(); buildLegend();
+    built=true;
+  }
+
+  /* ---------- física ---------- */
+  function step(){
+    var i,j,n,m,dx,dy,d2,d,f,ux,uy;
+    var REP=8000, GRAV=0.021, DAMP=0.85, MAXV=22, cx=W/2, cy=H/2;
+    for(i=0;i<nodes.length;i++){
+      n=nodes[i];
+      for(j=i+1;j<nodes.length;j++){
+        m=nodes[j];
+        dx=n.x-m.x; dy=n.y-m.y; d2=dx*dx+dy*dy; if(d2<1) d2=1; d=Math.sqrt(d2);
+        f=REP/d2; ux=dx/d; uy=dy/d;
+        n.vx+=ux*f; n.vy+=uy*f; m.vx-=ux*f; m.vy-=uy*f;
+      }
+    }
+    edges.forEach(function(e){
+      if(!e.on) return;
+      var rest=(e.t==='tensao'?200:148);
+      var dx=e.b.x-e.a.x, dy=e.b.y-e.a.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+      var k=0.02*(0.5+e.w), f=k*(d-rest), ux=dx/d, uy=dy/d;
+      e.a.vx+=ux*f; e.a.vy+=uy*f; e.b.vx-=ux*f; e.b.vy-=uy*f;
+    });
+    nodes.forEach(function(n){
+      n.vx+=(cx-n.x)*GRAV; n.vy+=(cy-n.y)*GRAV;
+      if(n.fx!=null){ n.x=n.fx; n.y=n.fy; n.vx=0; n.vy=0; }
+      else {
+        n.vx*=DAMP; n.vy*=DAMP;
+        if(n.vx>MAXV)n.vx=MAXV; if(n.vx<-MAXV)n.vx=-MAXV; if(n.vy>MAXV)n.vy=MAXV; if(n.vy<-MAXV)n.vy=-MAXV;
+        n.x+=n.vx; n.y+=n.vy;
+        if(n.x<pad)n.x=pad; if(n.x>W-pad)n.x=W-pad; if(n.y<pad)n.y=pad; if(n.y>H-pad)n.y=H-pad;
+      }
+    });
+  }
+  function render(){
+    nodes.forEach(function(n){ n.el.style.left=n.x+'px'; n.el.style.top=n.y+'px'; });
+    edges.forEach(function(e){
+      e.vis.setAttribute('x1',e.a.x); e.vis.setAttribute('y1',e.a.y); e.vis.setAttribute('x2',e.b.x); e.vis.setAttribute('y2',e.b.y);
+      e.hit.setAttribute('x1',e.a.x); e.hit.setAttribute('y1',e.a.y); e.hit.setAttribute('x2',e.b.x); e.hit.setAttribute('y2',e.b.y);
+    });
+  }
+  function tick(){
+    if(document.getElementById('debate').classList.contains('active') && alpha>0.02){
+      var iters=alpha>0.5?2:1;
+      for(var k=0;k<iters;k++) step();
+      alpha*=0.96; render();
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function reheat(a){ alpha=Math.max(alpha, a||0.7); }
+
+  /* ---------- arrastar ---------- */
+  function attachDrag(n){
+    var el=n.el, sx, sy;
+    el.addEventListener('pointerdown', function(ev){
+      ev.preventDefault();
+      try{ el.setPointerCapture(ev.pointerId); }catch(e){}
+      n._moved=false; sx=ev.clientX; sy=ev.clientY; n.fx=n.x; n.fy=n.y;
+      el.classList.add('grab'); reheat(0.5);
+    });
+    el.addEventListener('pointermove', function(ev){
+      if(n.fx==null) return;
+      var rect=stage.getBoundingClientRect();
+      n.fx=Math.max(pad,Math.min(W-pad, ev.clientX-rect.left));
+      n.fy=Math.max(pad,Math.min(H-pad, ev.clientY-rect.top));
+      if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>5) n._moved=true;
+      reheat(0.4);
+    });
+    function up(){ if(n.fx!=null){ n.fx=null; n.fy=null; el.classList.remove('grab'); reheat(0.35); } }
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+  }
+
+  /* ---------- seleção / detalhe ---------- */
+  function clearSel(){
+    sel=null;
+    nodes.forEach(function(n){ n.el.classList.remove('dim','sel'); });
+    edges.forEach(function(e){ e.vis.classList.remove('dim','sel','hot'); });
+    applyFilter();
+    detailEl.innerHTML='<p class="empty">Toque numa <b>linha</b> pra ler o debate entre dois livros, ou num <b>livro</b> pra ver o que ele propõe. Arraste os livros pra desfazer os nós.</p>';
+  }
+  function selectEdge(e){
+    sel={type:'edge', ref:e};
+    nodes.forEach(function(n){ var rel=(n===e.a||n===e.b); n.el.classList.toggle('dim', !rel); n.el.classList.toggle('sel', rel); });
+    edges.forEach(function(x){ x.vis.classList.toggle('dim', x!==e); x.vis.classList.toggle('sel', x===e); x.vis.classList.remove('hot'); });
+    var isT=(e.t==='tensao');
+    detailEl.innerHTML=
+      '<div class="rel-head"><span class="rel-badge '+(isT?'t':'c')+'">'+(isT?'Tensão':'Complementaridade')+'</span></div>'+
+      '<p class="rel-pair"><b>'+e.a.t+'</b> '+(isT?'✕':'+')+' <b>'+e.b.t+'</b></p>'+
+      '<p class="rel-arg">'+e.arg+'</p>'+
+      '<p class="rel-flag">'+e.flag+'</p>';
+  }
+  function selectNode(n){
+    sel={type:'node', ref:n};
+    var conn={}; conn[n.t]=true;
+    edges.forEach(function(e){ if(e.a===n) conn[e.b.t]=true; if(e.b===n) conn[e.a.t]=true; });
+    nodes.forEach(function(m){ var rel=!!conn[m.t]; m.el.classList.toggle('dim', !rel); m.el.classList.toggle('sel', m===n); });
+    edges.forEach(function(e){ var rel=(e.a===n||e.b===n); e.vis.classList.toggle('dim', !rel); e.vis.classList.toggle('sel', rel); e.vis.classList.remove('hot'); });
+    var th=THEMES[n.th]||{label:'',color:'#777'};
+    var html='<div class="d-head">'+coverTile(n.t,n.a,n.th,n.ghost)+
+      '<div class="d-headtext"><span class="d-theme"><span class="sw" style="background:'+th.color+'"></span>'+th.label+(n.ghost?' · <em>na wishlist</em>':'')+'</span>'+
+      '<h3 class="d-title">'+n.t+'</h3><p class="d-meta">'+n.a+(n.book?(' · '+n.book.y):'')+'</p></div></div>';
+    if(n.book) html+='<p class="d-prop">'+n.book.p+'</p>';
+    else if(n.sug) html+='<p class="d-prop">'+n.sug.why+'</p>';
+    var rels=edges.filter(function(e){ return e.a===n||e.b===n; });
+    html+='<div class="rel-list"><span class="d-k">Nos debates ('+rels.length+')</span>';
+    rels.forEach(function(e){ var other=(e.a===n?e.b:e.a), isT=(e.t==='tensao');
+      html+='<button class="rel-chip '+(isT?'t':'c')+'" data-i="'+edges.indexOf(e)+'">'+(isT?'✕ ':'+ ')+other.t+'</button>';
+    });
+    html+='</div>';
+    detailEl.innerHTML=html;
+    detailEl.querySelectorAll('.rel-chip').forEach(function(btn){ btn.addEventListener('click', function(ev){ ev.stopPropagation(); selectEdge(edges[+btn.dataset.i]); }); });
+  }
+
+  /* ---------- filtros + controles ---------- */
+  function applyFilter(){
+    edges.forEach(function(e){
+      e.on=(filterType==='all')||(filterType===e.t);
+      e.vis.style.display=e.on?'':'none';
+      e.hit.style.display=e.on?'':'none';
+    });
+    if(!sel){
+      nodes.forEach(function(n){
+        var has=edges.some(function(e){ return e.on&&(e.a===n||e.b===n); });
+        n.el.classList.toggle('dim', !has && filterType!=='all');
+      });
+    }
+    reheat(0.5);
+  }
+  function buildControls(){
+    var defs=[['all','Tudo'],['tensao','Tensões'],['compl','Complementaridades']];
+    defs.forEach(function(d){
+      var b=document.createElement('button');
+      b.className='dctl'+(d[0]==='all'?' on':''); b.textContent=d[1]; b.dataset.f=d[0];
+      b.addEventListener('click', function(){ filterType=d[0]; controlsEl.querySelectorAll('.dctl[data-f]').forEach(function(x){ x.classList.toggle('on', x===b); }); clearSel(); applyFilter(); });
+      controlsEl.appendChild(b);
+    });
+    var rb=document.createElement('button'); rb.className='dctl ghost'; rb.textContent='Reorganizar';
+    rb.addEventListener('click', function(){ nodes.forEach(function(n){ n.vx=(Math.random()*40-20); n.vy=(Math.random()*40-20); }); reheat(0.95); });
+    controlsEl.appendChild(rb);
+  }
+  function buildLegend(){
+    legendEl.innerHTML=
+      '<span class="leg"><span class="leg-line t"></span>Tensão — discordam</span>'+
+      '<span class="leg"><span class="leg-line c"></span>Complementaridade — se completam</span>'+
+      '<span class="leg"><span class="leg-chip"></span>na estante</span>'+
+      '<span class="leg"><span class="leg-chip ghost"></span>na wishlist</span>'+
+      '<span class="leg leg-note">cor do livro = tema (mesma do mapa)</span>';
+  }
+
+  /* ---------- init / resize ---------- */
+  function init(){
+    if(!built){ build(); clearSel(); reheat(1); if(!raf) raf=requestAnimationFrame(tick); }
+    else { var ow=W, oh=H; measure(); if(Math.abs(ow-W)>4||Math.abs(oh-H)>4){ nodes.forEach(function(n){ n.x=Math.max(pad,Math.min(W-pad,n.x)); n.y=Math.max(pad,Math.min(H-pad,n.y)); }); reheat(0.6); } }
+  }
+  window.addEventListener('resize', function(){ if(document.getElementById('debate').classList.contains('active')) init(); });
+  window.__initDebate=init;
+})();
+</script>
+</body>
+</html>
