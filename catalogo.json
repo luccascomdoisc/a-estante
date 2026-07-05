@@ -103,6 +103,22 @@
       ]
     },
     {
+      "t": "The Four Horsemen",
+      "a": "Nick Curtola",
+      "y": "2024",
+      "th": "fermentacao",
+      "mx": 38,
+      "my": 70,
+      "p": "A cozinha do bar de vinho natural do Brooklyn (sim, o do James Murphy, do LCD Soundsystem): pratos sazonais de simplicidade enganosa, desenhados para conversar com o vinho — acidez e sal calibrados pra taça, não pro prato brilhar sozinho.",
+      "c": "Quando for receber e quiser comida que deixa o vinho (e a conversa) no centro da mesa.",
+      "f": "Cozinhar “para o vinho” inverte a hierarquia: o prato vira acompanhamento.",
+      "d": [
+        "Todas as Sextas",
+        "Good Things",
+        "How to Make the Best Coffee at Home"
+      ]
+    },
+    {
       "t": "Speciarium",
       "a": "Caz Hildebrand",
       "y": "2018",
@@ -217,7 +233,24 @@
       "d": [
         "As Mentiras da Nonna",
         "Comida Comum",
-        "Ingredientes para uma Confeitaria Brasileira"
+        "Ingredientes para uma Confeitaria Brasileira",
+        "A Culinária Caipira da Paulistânia"
+      ]
+    },
+    {
+      "t": "A Culinária Caipira da Paulistânia",
+      "a": "Dória & Bastos",
+      "y": "2018",
+      "th": "brasil",
+      "mx": 84,
+      "my": 46,
+      "p": "O Dória teórico virando prática, com Marcelo Corrêa Bastos no fogão: cerca de 270 receitas da cozinha caipira e a tese de que a “Paulistânia” — o território dos tropeiros, do interior de SP ao sul de MG, GO e PR — é uma unidade culinária real que a régua estadual (“cozinha mineira”, “paulista”) esconde.",
+      "c": "Pra cozinhar (ou entender) o Brasil do fogão a lenha: virado, afogado, paçoca de carne seca, quitandas.",
+      "f": "A fronteira culinária não é o mapa político: é por onde passou a tropa.",
+      "d": [
+        "Formação da Culinária Brasileira",
+        "Comida Comum",
+        "Caderno de Receitas Juninas"
       ]
     },
     {
@@ -248,6 +281,38 @@
       "d": [
         "Formação da Culinária Brasileira",
         "Pastry Temple"
+      ]
+    },
+    {
+      "t": "Caderno de Receitas Juninas",
+      "a": "Estúdio Arado (org.)",
+      "y": "2026",
+      "th": "brasil",
+      "mx": 70,
+      "my": 34,
+      "p": "O Estúdio Arado — que pesquisa o imaginário rural brasileiro — reuniu 15 cozinheiros, bartenders e pesquisadores, cada um com sua versão dos preparos de São João: da broinha de fubá caipira ao mugunzá salgado do sertão, passando por crème brûlée de milho verde.",
+      "c": "Quando junho chegar — ou quando bater vontade de milho, amendoim e fogueira fora de época.",
+      "f": "A festa junina como a grande cozinha sazonal do Brasil: o calendário do milho ditando a mesa.",
+      "d": [
+        "A Culinária Caipira da Paulistânia",
+        "Ingredientes para uma Confeitaria Brasileira",
+        "Comida Comum"
+      ]
+    },
+    {
+      "t": "Como Cozinhar um Lobo",
+      "a": "M.F.K. Fisher",
+      "y": "1942",
+      "th": "mundo",
+      "mx": 76,
+      "my": 64,
+      "p": "Literatura gastronômica escrita sob o racionamento da guerra: como comer — e viver — bem com o lobo rondando a porta. Ensaios com receitas entremeadas, humor seco e uma filosofia de prazer sem desperdício.",
+      "c": "Quando a geladeira estiver vazia, o mês apertado — ou quando quiser ler comida como literatura.",
+      "f": "A frugalidade da Fisher é hedonista: economia não é privação, é atenção.",
+      "d": [
+        "Good Things",
+        "Salt Fat Acid Heat",
+        "Comida Comum"
       ]
     },
     {
@@ -375,7 +440,9 @@
       "p": "Do campeão mundial barista James Hoffmann: como fazer café nível barista em casa, da compra do grão à água, moagem e métodos.",
       "c": "Quando a xícara estiver “quase lá”.",
       "f": "Comece pela água — o ingrediente invisível do café.",
-      "d": []
+      "d": [
+        "The Four Horsemen"
+      ]
     }
   ],
   "pins": [
@@ -464,9 +531,20 @@
         "Formação da Culinária Brasileira",
         "Comida Comum",
         "Ingredientes para uma Confeitaria Brasileira",
-        "Misturando Sabores"
+        "Misturando Sabores",
+        "Caderno de Receitas Juninas"
       ],
       "geo": "Brazil"
+    },
+    {
+      "name": "Paulistânia",
+      "lat": -22.7,
+      "lon": -47.65,
+      "theme": "brasil",
+      "cuisine": "a cozinha caipira — o eixo tropeiro do interior (SP, sul de MG, GO, PR)",
+      "books": [
+        "A Culinária Caipira da Paulistânia"
+      ]
     },
     {
       "name": "Espanha",
@@ -488,9 +566,20 @@
       "books": [
         "The Flavor Matrix",
         "Good Things",
-        "Pastry Temple"
+        "Pastry Temple",
+        "Como Cozinhar um Lobo"
       ],
       "geo": "United States of America"
+    },
+    {
+      "name": "Brooklyn, Nova York",
+      "lat": 40.714,
+      "lon": -73.961,
+      "theme": "fermentacao",
+      "cuisine": "a mesa do vinho natural — cozinha sazonal de bar",
+      "books": [
+        "The Four Horsemen"
+      ]
     },
     {
       "name": "França",
@@ -693,18 +782,6 @@
     },
     {
       "g": "t",
-      "title": "A Culinária Caipira da Paulistânia",
-      "author": "Dória & Bastos · 2018",
-      "th": "brasil",
-      "tag": "Território · Brasil caipira",
-      "why": "O Dória teórico virando prática regional: cerca de 270 receitas da cozinha caipira (raiz guarani + portuguesa). Pino no interior paulista — a “Paulistânia” se espalha por MG, GO, PR…",
-      "corr": [
-        "Formação da Culinária Brasileira",
-        "Comida Comum"
-      ]
-    },
-    {
-      "g": "t",
       "title": "Bad B*tch in the Kitch",
       "author": "Cassie Yeung · 2025",
       "th": "mundo",
@@ -749,30 +826,6 @@
       "corr": [
         "The Pasta Man",
         "Cooking with Japanese Pickles"
-      ]
-    },
-    {
-      "g": "a",
-      "title": "Como Cozinhar um Lobo",
-      "author": "M.F.K. Fisher · 1942",
-      "th": "mundo",
-      "tag": "Lacuna · literatura e economia",
-      "why": "Não é cookbook clássico: é literatura de comida sobre cozinhar bem na escassez, com humor e economia. A madrinha de quem a Samin idolatra.",
-      "corr": [
-        "Good Things",
-        "Comida Comum"
-      ]
-    },
-    {
-      "g": "a",
-      "title": "The Four Horsemen",
-      "author": "Nick Curtola · 2024",
-      "th": "fermentacao",
-      "tag": "Lacuna · mesa e vinho natural",
-      "why": "A mesa, o vinho natural e a cozinha sazonal de simplicidade enganosa do restaurante de Brooklyn. O vinho natural faz par com o café do Hoffmann.",
-      "corr": [
-        "Todas as Sextas",
-        "Good Things"
       ]
     },
     {

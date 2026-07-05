@@ -24,7 +24,7 @@ Este projeto tem **dois arquivos que andam juntos**:
 
 ## Esquema do `catalogo.json`
 
-**`books[]`** (os 25 livros que você tem):
+**`books[]`** (os livros que você tem):
 - `t` título · `a` autor · `y` ano · `th` tema
 - `mx` eixo horizontal **0–100** → 0 = técnica/ciência, 100 = história/identidade
 - `my` eixo vertical **0–100** → 0 = honra/transmite a tradição, 100 = reinventa/questiona
