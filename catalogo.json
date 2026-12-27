@@ -373,6 +373,37 @@
       ]
     },
     {
+      "t": "The Nordic Cookbook",
+      "a": "Magnus Nilsson",
+      "y": "2015",
+      "th": "mundo",
+      "mx": 73,
+      "my": 20,
+      "p": "Levantamento enciclopédico da cozinha caseira nórdica: mais de 700 receitas recolhidas em viagens por Dinamarca, Ilhas Faroé, Finlândia, Groenlândia, Islândia, Noruega e Suécia, com textos sobre história, ingredientes e técnicas como defumação e conserva.",
+      "c": "Pra saber como um prato nórdico é feito em casa — e como ele muda de um país pro outro.",
+      "f": "O Norte para além do Noma: comida de casa, não de restaurante.",
+      "d": [
+        "The Noma Guide to Fermentation",
+        "1080 Recetas de Cocina",
+        "Manual til Smørrebrød"
+      ]
+    },
+    {
+      "t": "Manual til Smørrebrød",
+      "a": "Adam Aamann",
+      "y": "2025",
+      "th": "mundo",
+      "mx": 40,
+      "my": 47,
+      "p": "O smørrebrød tratado como sistema por um dos chefs que o renovaram em Copenhague: dos clássicos às versões modernas, com peixes, carnes, aves e vegetais, mais os acompanhamentos — picles, crocantes, cremes e maioneses — e snaps aromatizados.",
+      "c": "Quando quiser montar um almoço dinamarquês — ou transformar pão, conserva e sobra em prato.",
+      "f": "O pão é só a base: o prato se resolve na soma de gordura, acidez e crocância por cima.",
+      "d": [
+        "The Nordic Cookbook",
+        "The Noma Guide to Building Flavour"
+      ]
+    },
+    {
       "t": "Todas as Sextas",
       "a": "Paola Carosella",
       "y": "2016",
@@ -451,13 +482,80 @@
       "lat": 55.7,
       "lon": 12.6,
       "theme": "fermentacao",
-      "cuisine": "Nórdica modernista, fermentação e ensaio",
+      "cuisine": "Nórdica modernista, fermentação, ensaio e smørrebrød",
       "books": [
         "The Noma Guide to Fermentation",
         "The Noma Guide to Building Flavour",
-        "You and I Eat the Same"
+        "You and I Eat the Same",
+        "The Nordic Cookbook",
+        "Manual til Smørrebrød"
       ],
       "geo": "Denmark"
+    },
+    {
+      "name": "Suécia",
+      "lat": 62,
+      "lon": 15,
+      "theme": "mundo",
+      "cuisine": "Cozinha caseira nórdica (The Nordic Cookbook)",
+      "books": [
+        "The Nordic Cookbook"
+      ],
+      "geo": "Sweden"
+    },
+    {
+      "name": "Noruega",
+      "lat": 61.5,
+      "lon": 9,
+      "theme": "mundo",
+      "cuisine": "Cozinha caseira nórdica (The Nordic Cookbook)",
+      "books": [
+        "The Nordic Cookbook"
+      ],
+      "geo": "Norway"
+    },
+    {
+      "name": "Finlândia",
+      "lat": 63,
+      "lon": 26.5,
+      "theme": "mundo",
+      "cuisine": "Cozinha caseira nórdica (The Nordic Cookbook)",
+      "books": [
+        "The Nordic Cookbook"
+      ],
+      "geo": "Finland"
+    },
+    {
+      "name": "Islândia",
+      "lat": 64.9,
+      "lon": -18.6,
+      "theme": "mundo",
+      "cuisine": "Cozinha caseira nórdica (The Nordic Cookbook)",
+      "books": [
+        "The Nordic Cookbook"
+      ],
+      "geo": "Iceland"
+    },
+    {
+      "name": "Groenlândia",
+      "lat": 70,
+      "lon": -41,
+      "theme": "mundo",
+      "cuisine": "Cozinha caseira nórdica (The Nordic Cookbook)",
+      "books": [
+        "The Nordic Cookbook"
+      ],
+      "geo": "Greenland"
+    },
+    {
+      "name": "Ilhas Faroé",
+      "lat": 62,
+      "lon": -6.9,
+      "theme": "mundo",
+      "cuisine": "Cozinha caseira nórdica (The Nordic Cookbook)",
+      "books": [
+        "The Nordic Cookbook"
+      ]
     },
     {
       "name": "Reino Unido",
@@ -838,6 +936,18 @@
       "corr": [
         "The Noma Guide to Fermentation",
         "The Japanese Art of Pickling & Fermenting"
+      ]
+    },
+    {
+      "g": "a",
+      "title": "From Garum to Mole",
+      "author": "Donnelly, Forrest & Murphy (orgs.) · 2026",
+      "th": "mundo",
+      "tag": "Lacuna · molhos e identidade",
+      "why": "Aviso de classificação: coletânea acadêmica da Oxford, não livro de receitas — quinze ensaios tratando molhos como artefatos de identidade, do garum romano ao mole, passando por sugo, ketchup, Sriracha e azeite. Prefácio da Ana Roš e receitas pontuando os capítulos.",
+      "corr": [
+        "You and I Eat the Same",
+        "Formação da Culinária Brasileira"
       ]
     }
   ]
